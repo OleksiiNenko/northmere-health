@@ -1,0 +1,25 @@
+.patient-header{border-bottom:1px solid var(--line)}
+.patient-header-inner,.patient-header nav,.patient-jump{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center}
+.patient-header-inner{justify-content:space-between;padding-block:1rem;min-height:84px}
+.patient-header nav a,.patient-jump a,.patient-links a,.patient-panel a{font-weight:700;text-underline-offset:.2em}
+.patient-intro{background:var(--deep);color:var(--white);padding-block:clamp(3rem,7vw,6rem)}
+.patient-intro h1{font-size:clamp(2.75rem,6vw,5rem);line-height:1.02}
+.patient-intro p{font-size:1.125rem;max-width:36rem}
+.patient-jump{margin-top:1.5rem}
+.patient-jump a{display:inline-flex;align-items:center;min-height:44px}
+.patient-panel{border:1px solid var(--line);border-radius:12px;background:#fff;padding:clamp(1rem,2.5vw,1.8rem)}
+.patient-panel :last-child,.patient-links:last-child{margin-bottom:0}
+.patient-panel p,.patient-links{color:var(--muted)}
+.patient-panel summary{cursor:pointer;font-weight:750;min-height:44px;padding-block:.6rem;color:var(--teal)}
+.patient-panel summary:focus-visible{outline:3px solid #b5622a;outline-offset:4px}
+.patient-dashboard,.patient-cards{margin-top:1rem}
+.patient-fields{display:grid;gap:.75rem}
+.patient-total,.patient-amounts>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1rem}
+.patient-amounts{margin:0 0 1rem}
+.patient-amounts>div{padding-block:.6rem;border-bottom:1px solid var(--line)}
+.patient-amounts dd{margin:0;font-weight:750}
+.patient-total{border-block:1px solid var(--line);padding-block:.7rem;margin-top:1rem}
+.patient-total output{font-size:1.45rem;font-weight:750;color:var(--teal)}
+.patient-links{padding-left:1.25rem}
+.patient-links li+li{margin-top:.45rem}
+h2,h3,section[id]{scroll-margin-top:1rem}

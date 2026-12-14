@@ -1,0 +1,79 @@
+.resources-header {
+  border-bottom: 1px solid var(--line);
+}
+.resources-nav,
+.resources-nav nav,
+.resources-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+.resources-nav {
+  justify-content: space-between;
+  padding-block: 1.15rem;
+}
+.resources-nav nav a {
+  font-weight: 650;
+}
+.resources-intro {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background: var(--mint);
+}
+.resources-intro h1 {
+  font-size: clamp(2.65rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.035em;
+  margin-bottom: .8rem;
+}
+.resources-back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+}
+.resources-lead,
+.resources-prose {
+  max-width: 65ch;
+}
+.resources-lead,
+.resources-footer p {
+  margin-bottom: 0;
+}
+.resources-section {
+  padding-block: clamp(2rem, 4vw, 3.75rem);
+  scroll-margin-top: 1rem;
+}
+.resources-section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+}
+.resources-section a:not(.btn),
+.resources-back {
+  color: var(--teal);
+  text-underline-offset: .16em;
+}
+.resources-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.resources-letters a {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-weight: 750;
+}
+.resources-section .card {
+  height: 100%;
+}
+.resources-prose h2:not(:first-child) {
+  margin-top: 2rem;
+}
+@media (max-width: 470px) {
+  .resources-nav nav {
+    gap: .65rem 1rem;
+  }
+}
