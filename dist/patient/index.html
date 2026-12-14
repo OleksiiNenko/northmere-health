@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find visit information, billing resources, and cost estimates.">
+  <title>Patient Resources | Northmere Health</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="patient.css">
+  <script src="patient.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="patient-header">
+    <div class="wrap patient-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Northmere <small>HEALTH</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#doctors">Find a doctor</a>
+        <a href="../index.html#locations">Locations</a>
+        <a href="../es/index.html" lang="es" hreflang="es">Español</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="patient-intro">
+      <div class="wrap">
+        <h1>Patient resources</h1>
+        <p>Find visit information, view cost estimates, and browse patient resources.</p>
+        <nav class="patient-jump" aria-label="On this page">
+          <a href="#portal">Portal</a>
+          <a href="#pricing">Cost estimate</a>
+          <a href="#billing">Billing</a>
+          <a href="#insurance">Insurance</a>
+          <a href="#tools">Health tools</a>
+          <a href="#rights">Patient rights</a>
+        </nav>
+      </div>
+    </div>
+    <section class="wrap section" id="portal">
+      <div class="section-head"><h2>Patient portal</h2></div>
+      <div class="patient-panel">
+        <p>Open the dashboard to view visit information, an after-visit summary, and reminders. No sign-in is required.</p>
+        <details>
+          <summary>Open dashboard</summary>
+          <div class="grid three patient-dashboard">
+            <article class="card"><h3>Visit</h3><p>Primary care at Harbor Clinic</p><p>Time: Weekday, 9:00 AM</p></article>
+            <article class="card"><h3>After-visit summary</h3><p>Check the visit summary for follow-up information.</p></article>
+            <article class="card"><h3>Messages</h3><p>Check your visit details before you leave.</p></article>
+          </div>
+        </details>
+      </div>
+    </section>
+    <div class="band">
+      <div class="wrap section">
+        <section id="pricing">
+          <div class="section-head"><h2>Price transparency</h2></div>
+          <div class="grid two patient-pricing">
+            <div class="patient-panel">
+              <h3>Estimated self-pay rates</h3>
+              <dl class="patient-amounts">
+                <div><dt>Primary care consultation</dt><dd>$120</dd></div>
+                <div><dt>Virtual follow-up</dt><dd>$75</dd></div>
+              </dl>
+              <p>Amounts are in US dollars and exclude insurance adjustments and services outside the selected visit. The estimator does not provide a quote.</p>
+            </div>
+            <div class="patient-panel" id="calculator" hidden>
+              <h3>Estimate visit costs</h3>
+              <div class="patient-fields">
+                <label>Visit type
+                  <select id="estimate-service">
+                    <option value="120">Primary care consultation</option>
+                    <option value="75">Virtual follow-up</option>
+                  </select>
+                </label>
+                <label>Number of visits
+                  <select id="estimate-count">
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                  </select>
+                </label>
+              </div>
+              <p class="patient-total"><span>Estimated total</span> <output id="estimate-total" for="estimate-service estimate-count" aria-live="polite">$120</output></p>
+              <p>For an actual estimate, contact your provider. <a href="#rights">Read about good faith estimates</a>.</p>
+            </div>
+          </div>
+        </section>
+        <div class="grid three patient-cards">
+          <section class="patient-panel" id="billing">
+            <h3>Pay a bill</h3>
+            <p>Review billing details without entering payment information.</p>
+            <details>
+              <summary>View billing details</summary>
+              <dl class="patient-amounts">
+                <div><dt>Primary care visit</dt><dd>$120</dd></div>
+                <div><dt>Total shown</dt><dd>$120</dd></div>
+              </dl>
+              <details>
+                <summary>View payment status</summary>
+                <p>No payment was processed.</p>
+              </details>
+            </details>
+          </section>
+          <section class="patient-panel" id="assistance">
+            <h3>Financial assistance</h3>
+            <p>Ask the billing office about financial assistance and how to apply.</p>
+            <a href="#rights">Explore patient billing resources</a>
+          </section>
+          <section class="patient-panel" id="donate">
+            <h3>Donate</h3>
+            <p>Review information about supporting neighborhood access to care.</p>
+            <details>
+              <summary>View donation details</summary>
+              <p>Selected amount: $25 toward community outreach. No money was collected.</p>
+            </details>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section class="wrap section" id="insurance">
+      <div class="section-head"><h2>Insurance</h2></div>
+      <div class="patient-panel">
+        <p>Confirm coverage for the service, clinician, and location with your health plan.</p>
+        <p>Ask about in-network costs, referrals or prior authorization, and differences in coverage for in-person or virtual visits.</p>
+        <a href="https://www.healthcare.gov/coverage/what-marketplace-plans-cover/">Learn how Marketplace plans cover care at HealthCare.gov</a>
+      </div>
+    </section>
+    <div class="locations">
+      <section class="wrap section" id="tools">
+        <div class="section-head"><h2>Care and health tools</h2></div>
+        <div class="grid three">
+          <article class="card">
+            <h3>Find care</h3>
+            <p>Browse by location, specialty, or visit type.</p>
+            <ul class="patient-links">
+              <li><a href="../index.html#locations">See clinic locations</a></li>
+              <li><a href="../index.html#doctors">Browse the doctor directory</a></li>
+              <li><a href="../index.html#care">Compare visit options</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Symptoms and calculators</h3>
+            <p>These tools open on other organizations’ websites.</p>
+            <ul class="patient-links">
+              <li><a href="https://familydoctor.org/symptom-checker/" rel="noreferrer">FamilyDoctor.org symptom checker</a></li>
+              <li><a href="https://www.cdc.gov/bmi/adult-calculator/" rel="noreferrer">CDC adult BMI calculator</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Medication tools</h3>
+            <p>Look up information from other organizations. Ask a pharmacist to confirm what applies to you.</p>
+            <ul class="patient-links">
+              <li><a href="https://medlineplus.gov/druginformation.html" rel="noreferrer">MedlinePlus medicines index</a></li>
+              <li><a href="https://pill-id.webpoisoncontrol.org/" rel="noreferrer">Poison Control pill identifier</a></li>
+              <li><a href="https://www.drugs.com/drug_interactions.html" rel="noreferrer">Drugs.com interaction checker</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="wrap section">
+      <section id="rights">
+        <div class="section-head"><h2>Patient rights</h2></div>
+        <div class="grid two">
+          <article class="patient-panel">
+            <h3>No Surprises Act</h3>
+            <p>CMS explains federal protections that may apply to certain unexpected out-of-network bills and how to ask for a good faith estimate when you are paying without insurance.</p>
+            <ul class="patient-links">
+              <li><a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights">Medical bill rights at CMS</a></li>
+              <li><a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/what-good-faith-estimate">CMS guide to good faith estimates</a></li>
+            </ul>
+          </article>
+          <article class="patient-panel" id="nondiscrimination">
+            <h3>Nondiscrimination notice</h3>
+            <p>For a health care civil rights concern, the U.S. Department of Health and Human Services explains how to contact its Office for Civil Rights.</p>
+            <a href="https://www.hhs.gov/civil-rights/filing-a-complaint/index.html">HHS civil rights complaint information</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../index.html">Northmere Health</a>
+      <p class="footer-note">Website by Sigmetix.</p>
+    </div>
+  </footer>
+</body>
+</html>
