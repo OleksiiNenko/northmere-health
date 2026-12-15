@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta información de tus visitas, facturación y costos estimados.">
+  <title>Recursos para pacientes | Northmere Health</title>
+  <link rel="alternate" hreflang="en" href="../../patient/index.html">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../patient/patient.css">
+  <script src="../../patient/patient.js" defer></script>
+  <script src="../../patient/region-context.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido principal</a>
+  <header class="patient-header">
+    <div class="wrap patient-header-inner">
+      <a class="brand" href="../index.html" data-region-target="">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Northmere <small>HEALTH</small></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html#doctors" data-region-target="#providers">Buscar un médico</a>
+        <a href="../index.html#locations" data-region-target="#clinics">Clínicas</a>
+        <a href="../../patient/index.html" lang="en" hreflang="en" data-region-locale>English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="patient-intro">
+      <div class="wrap">
+        <h1>Recursos para pacientes</h1>
+        <p hidden data-region-return><a href="../regions.html" data-region-target="">Volver a <span></span></a></p>
+        <p>Consulta visitas, costos y facturas de ejemplo. La demostración no requiere una cuenta ni acepta datos personales, médicos o de pago.</p>
+        <nav class="patient-jump" aria-label="En esta página">
+          <a href="#portal">Portal</a>
+          <a href="#records">Historia clínica</a>
+          <a href="#pricing">Costos estimados</a>
+          <a href="#billing">Facturación</a>
+          <a href="#insurance">Seguro médico</a>
+          <a href="#tools">Herramientas de salud</a>
+          <a href="#rights">Derechos del paciente</a>
+        </nav>
+      </div>
+    </div>
+    <section class="wrap section" id="portal">
+      <div class="section-head"><h2>Portal del paciente</h2></div>
+      <div class="patient-panel">
+        <p>Abre el panel de demostración para consultar una visita, un resumen y recordatorios de ejemplo.</p>
+        <details>
+          <summary>Abrir el panel</summary>
+          <div class="grid three patient-dashboard">
+            <article class="card">
+              <h3>Visita</h3>
+              <p>Atención primaria en la Clínica Harbor<br>Día laborable, 9:00</p>
+              <a href="../index.html#location-harbor" data-region-target="#clinics" data-region-label="Consultar cómo llegar a las clínicas de la región">Consultar cómo llegar</a>
+            </article>
+            <article class="card">
+              <h3>Resumen de la visita</h3>
+              <details>
+                <summary>Leer el resumen de ejemplo</summary>
+                <p>Tipo de visita: atención primaria. Estado: completada. Seguimiento: llama a la clínica para consultar los horarios.</p>
+              </details>
+            </article>
+            <article class="card">
+              <h3>Mensajes</h3>
+              <details>
+                <summary>Leer el recordatorio de ejemplo</summary>
+                <p>Tu próxima visita es en la Clínica Harbor. Consulta la entrada y las indicaciones para llegar antes de salir.</p>
+              </details>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="wrap section patient-care" aria-labelledby="follow-up">
+      <div class="section-head"><h2 id="follow-up">Seguimiento e historia clínica</h2></div>
+      <div class="grid two">
+        <article class="patient-panel" id="records">
+          <h3>Solicitar la historia clínica</h3>
+          <p>Consulta cómo sería solicitar un documento de ejemplo. Para obtener una copia real, contacta a la oficina de registros por el canal oficial de tu clínica.</p>
+          <details>
+            <summary>Ver los pasos para preparar la solicitud</summary>
+            <ol class="patient-links">
+              <li>Pregunta cómo solicitar una copia de forma segura y verificar tu identidad.</li>
+              <li>Identifica el documento y la fecha de la visita.</li>
+              <li>Confirma cómo te lo pueden entregar y cuánto tiempo tardará.</li>
+            </ol>
+          </details>
+          <div class="patient-fields patient-action" data-preview hidden>
+            <label>Documento de ejemplo
+              <select id="records-document">
+                <option>Resumen de la visita</option>
+                <option>Historial de visitas</option>
+              </select>
+            </label>
+            <button class="btn primary" type="button" data-sample="records-document" aria-controls="records-result">Vista previa de la solicitud</button>
+            <p class="patient-result" id="records-result" role="status" data-message="Solicitud de ejemplo: {item}. No se ha enviado ninguna solicitud."></p>
+          </div>
+        </article>
+        <article class="patient-panel" id="second-opinion">
+          <h3>Segunda opinión virtual</h3>
+          <p>Explora cómo sería una revisión independiente con otro especialista.</p>
+          <ol class="patient-links">
+            <li>Pregunta qué especialistas ofrecen una segunda opinión y cuáles atienden por videollamada.</li>
+            <li>Confirma si necesitas una derivación y pide un costo estimado.</li>
+            <li>Pregunta cómo compartir tus registros anteriores de forma segura antes de la consulta.</li>
+          </ol>
+          <a href="../index.html?service=virtual-visits#appointments" data-region-target="?service=virtual-visits#appointments">Consultar horarios de visitas virtuales</a>
+        </article>
+      </div>
+    </section>
+    <div class="band">
+      <div class="wrap section">
+        <section id="pricing">
+          <div class="section-head"><h2>Precios y costos</h2></div>
+          <div class="grid two patient-pricing">
+            <div class="patient-panel">
+              <h3>Tarifas de ejemplo de pago directo</h3>
+              <dl class="patient-amounts">
+                <div><dt>Consulta de atención primaria</dt><dd>$120</dd></div>
+                <div><dt>Consulta de cardiología</dt><dd>$190</dd></div>
+                <div><dt>Consulta de pediatría</dt><dd>$110</dd></div>
+                <div><dt>Consulta de ortopedia</dt><dd>$175</dd></div>
+                <div><dt>Consulta de atención urgente</dt><dd>$150</dd></div>
+                <div><dt>Seguimiento virtual</dt><dd>$75</dd></div>
+              </dl>
+              <p>Precios ilustrativos en dólares estadounidenses. Incluyen la visita de ejemplo y excluyen ajustes del seguro, pruebas y otros servicios.</p>
+            </div>
+            <div class="patient-panel" id="calculator" hidden>
+              <h3>Calcular el costo de una visita</h3>
+              <div class="patient-fields">
+                <label>Tipo de visita
+                  <select id="estimate-service">
+                    <option value="120">Consulta de atención primaria</option>
+                    <option value="190">Consulta de cardiología</option>
+                    <option value="110">Consulta de pediatría</option>
+                    <option value="175">Consulta de ortopedia</option>
+                    <option value="150">Consulta de atención urgente</option>
+                    <option value="75">Seguimiento virtual</option>
+                  </select>
+                </label>
+                <label>Número de visitas
+                  <select id="estimate-count">
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                  </select>
+                </label>
+              </div>
+              <p class="patient-total"><span>Total estimado</span> <output id="estimate-total" for="estimate-service estimate-count" aria-live="polite">$120</output></p>
+              <p>Solicita un presupuesto a tu proveedor de atención. <a href="#rights">Consulta cómo solicitar un presupuesto de buena fe</a>.</p>
+            </div>
+          </div>
+        </section>
+        <div class="grid three patient-cards">
+          <section class="patient-panel" id="billing">
+            <h3>Pagar una factura</h3>
+            <p>Explora el proceso de pago con una factura de ejemplo.</p>
+            <details>
+              <summary>Ver factura de ejemplo</summary>
+              <dl class="patient-amounts">
+                <div><dt>Visita de atención primaria</dt><dd>$120</dd></div>
+                <div><dt>Total de ejemplo</dt><dd>$120</dd></div>
+              </dl>
+              <div class="patient-payment" data-preview hidden>
+                <button class="btn primary" type="button" id="preview-payment" aria-controls="payment-result">Simular un pago de 120 USD</button>
+                <p class="patient-result" id="payment-result" role="status"
+                   data-message="Pago de ejemplo completado. Saldo: 0 USD. No se realizó ningún cargo.">Saldo de ejemplo: 120 USD.</p>
+              </div>
+            </details>
+          </section>
+          <section class="patient-panel" id="assistance">
+            <h3>Asistencia financiera</h3>
+            <p>Si tienes dificultades para pagar una factura, pregunta a la oficina de facturación por descuentos y planes de pago.</p>
+            <details>
+              <summary>Preparar una consulta con facturación</summary>
+              <ol class="patient-links">
+                <li>Pregunta qué visitas o servicios cubre el programa de asistencia.</li>
+                <li>Solicita los requisitos, plazos y la lista de documentos, si corresponde.</li>
+                <li>Confirma cómo presentar la solicitud de forma segura y cuándo recibirás una respuesta.</li>
+              </ol>
+            </details>
+            <a href="#rights">Consultar derechos y presupuestos médicos</a>
+          </section>
+          <section class="patient-panel" id="donate">
+            <h3>Donaciones</h3>
+            <p>Consulta un ejemplo de aportación para apoyar el acceso a la atención local.</p>
+            <details>
+              <summary>Simular una donación</summary>
+              <p>Las aportaciones de ejemplo apoyan programas comunitarios. Escoge un importe en dólares estadounidenses.</p>
+              <div class="patient-fields patient-action" data-preview hidden>
+                <label>Importe de ejemplo
+                  <select id="donation-amount">
+                    <option value="25">25 USD</option>
+                    <option value="50">50 USD</option>
+                    <option value="100">100 USD</option>
+                  </select>
+                </label>
+                <button class="btn primary" type="button" data-sample="donation-amount" aria-controls="donation-result">Vista previa de la aportación</button>
+                <p class="patient-result" id="donation-result" role="status" data-message="Aportación de ejemplo: {item} para programas comunitarios. No se ha cobrado ningún importe."></p>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section class="wrap section" id="insurance">
+      <div class="section-head"><h2>Seguro médico</h2></div>
+      <div class="patient-panel">
+        <p>Confirma con tu aseguradora si tu plan cubre el servicio, el profesional y la clínica.</p>
+        <p>Pregunta por los costos dentro de la red, si necesitas una derivación o autorización previa y si la cobertura cambia entre visitas presenciales y virtuales.</p>
+        <ul class="patient-links">
+          <li>Plan de empresa, como PPO o HMO: consulta el directorio de profesionales de tu red.</li>
+          <li>Plan individual o del Mercado: confirma la cobertura de tu póliza y el costo de la visita.</li>
+          <li>Medicare o Medicaid: pregunta al administrador de tu plan cómo verificar la cobertura.</li>
+        </ul>
+        <p>Estas categorías sirven para preparar la consulta y no indican que la clínica acepte un plan específico.</p>
+        <a href="https://www.cuidadodesalud.gov/es/coverage/what-marketplace-plans-cover/">Consultar la cobertura de los planes del Mercado</a>
+        <p><a href="../regions.html" data-region-target="#regional-details">Consultar la cobertura por región</a></p>
+      </div>
+    </section>
+    <div class="locations">
+      <section class="wrap section" id="tools">
+        <div class="section-head"><h2>Herramientas de salud y atención</h2></div>
+        <div class="grid three">
+          <article class="card">
+            <h3>Buscar atención</h3>
+            <p>Explora opciones por clínica, especialidad o tipo de visita.</p>
+            <ul class="patient-links">
+              <li><a href="../index.html#locations" data-region-target="#clinics">Ver las clínicas</a></li>
+              <li><a href="../index.html#doctors" data-region-target="#providers">Consultar el equipo médico</a></li>
+              <li><a href="../index.html#care" data-region-target="#visit-options">Comparar opciones de atención</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Síntomas y calculadoras</h3>
+            <p>Estas herramientas pertenecen a otras organizaciones.</p>
+            <ul class="patient-links">
+              <li><a href="https://www.pncb.org/chequeo-de-sintomas-en-espanol" rel="noreferrer">Verificador de síntomas en español del PNCB</a></li>
+              <li><a href="https://www.cdc.gov/bmi/es/adult-calculator/index.html" rel="noreferrer">Calculadora de IMC para adultos de los CDC</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Recursos sobre medicamentos</h3>
+            <p>Consulta las fuentes externas y habla con un farmacéutico si tienes preguntas sobre tu caso.</p>
+            <ul class="patient-links">
+              <li><a href="../resources/index.html#medicines">Consultar el índice de medicamentos de Northmere</a></li>
+              <li><a href="https://medlineplus.gov/spanish/druginformation.html" rel="noreferrer">Índice de medicamentos de MedlinePlus</a></li>
+              <li><a href="https://pill-id.webpoisoncontrol.org/" rel="noreferrer" hreflang="en">Identificador de pastillas de Poison Control (en inglés)</a></li>
+              <li><a href="https://www.drugs.com/drug_interactions.html" rel="noreferrer" hreflang="en">Buscador de interacciones de Drugs.com (en inglés)</a></li>
+              <li><a href="https://www.poison.org/spanish" rel="noreferrer">Ayuda de Poison Control en español</a></li>
+              <li><a href="https://www.fda.gov/drugs/resources-drugs/interacciones-de-medicamentos-lo-que-usted-debe-saber" rel="noreferrer">Guía de la FDA sobre interacciones de medicamentos</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="wrap section">
+      <section id="rights">
+        <div class="section-head"><h2>Derechos del paciente</h2></div>
+        <div class="grid two">
+          <article class="patient-panel">
+            <h3>No Surprises Act</h3>
+            <p>Consulta la guía de CMS sobre facturas inesperadas fuera de la red y cómo solicitar un presupuesto de buena fe si vas a pagar sin seguro.</p>
+            <ul class="patient-links">
+              <li><a href="https://www.cms.gov/derechos-facturas-medicas">Derechos relacionados con las facturas médicas</a></li>
+              <li><a href="https://www.cms.gov/derechos-facturas-medicas/conozca-sus-derechos/sin-seguro">Guía de CMS sobre estimaciones de buena fe</a></li>
+            </ul>
+          </article>
+          <article class="patient-panel" id="nondiscrimination">
+            <h3>Aviso de no discriminación</h3>
+            <p>El sitio de demostración de Northmere Health está diseñado para ofrecer acceso equitativo. Consulta las opciones de teclado, movimiento e idioma en la declaración de accesibilidad.</p>
+            <p><a href="../accessibility.html">Declaración de accesibilidad</a></p>
+            <p>El Departamento de Salud y Servicios Humanos de EE. UU. explica cómo contactar a su Oficina de Derechos Civiles si tienes una inquietud sobre tus derechos en la atención médica.</p>
+            <a href="https://www.hhs.gov/sites/default/files/hhs-ocr-language-access-know-rights-spanish.pdf">Cómo presentar una queja ante la Oficina de Derechos Civiles (PDF)</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../index.html" data-region-target="">Northmere Health</a>
+      <p><a href="../accessibility.html">Declaración de accesibilidad</a></p>
+      <p><a href="#nondiscrimination">Aviso de no discriminación</a></p>
+      <p class="footer-note">Sitio web de Sigmetix.</p>
+    </div>
+  </footer>
+</body>
+</html>

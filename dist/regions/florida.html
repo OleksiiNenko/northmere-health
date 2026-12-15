@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare clinic, urgent, and video visit options and find patient resources.">
   <title>Florida | Northmere Health</title>
+  <link rel="alternate" hreflang="es" href="../es/regions/florida.html">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="hub.css">
+  <script src="../appointments.js" defer></script>
 </head>
-<body class="region-hub hub-florida">
+<body class="region-hub hub-florida" data-appointment-region="florida" data-appointment-label="Florida">
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="hub-header">
+  <header class="hub-header" id="top" tabindex="-1">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
       <nav aria-label="Florida regional navigation">
         <a href="../regions.html">All regions</a>
         <a href="#care-options">Care options</a>
         <a href="#patient-help">Patient help</a>
+        <a href="../es/regions/florida.html" lang="es" hreflang="es">Español</a>
       </nav>
     </div>
   </header>
@@ -29,14 +32,14 @@
           <h1 id="florida-heading">Find a visit that fits your day</h1>
           <p>Compare an in-person appointment, a same-day visit, and a video follow-up.</p>
           <div class="hub-actions">
-            <a class="btn primary" href="../index.html#appointments">Appointments</a>
-            <a class="btn" href="../index.html#locations">Find a clinic</a>
+            <button class="btn primary" id="appointments" type="button" data-region-book hidden>Appointments</button>
+            <a class="btn" href="#clinics">Find a clinic</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="wrap hub-section" id="care-options" aria-labelledby="options-heading">
+    <section class="wrap hub-section" id="care-options" aria-labelledby="options-heading" tabindex="-1">
       <div class="hub-section-heading">
         <h2 id="options-heading">Get care</h2>
         <p>Start with the type of visit you want to explore.</p>
@@ -45,23 +48,23 @@
         <article class="card">
           <h3>Clinic visits</h3>
           <p>Find opening hours and arrival details for Oakridge Health Center.</p>
-          <a class="text-btn" href="../index.html#location-ridge">See Oakridge Health Center</a>
+          <a class="text-btn" href="#location-ridge">See Oakridge Health Center</a>
         </article>
         <article class="card">
           <h3>Urgent care</h3>
           <p>Explore same-day visits for non-emergency concerns.</p>
-          <a class="text-btn" href="../resources/urgent-care.html">Explore urgent care</a>
+          <a class="text-btn" href="#service-urgent-care">Explore urgent care</a>
         </article>
         <article class="card">
           <h3>Video visits</h3>
           <p>See how an online appointment works for a follow-up.</p>
-          <a class="text-btn" href="../resources/virtual-visits.html">Explore virtual visits</a>
+          <a class="text-btn" href="#service-virtual-visits">Explore virtual visits</a>
         </article>
       </nav>
     </section>
 
     <div class="hub-band">
-      <section class="wrap hub-section" id="patient-help" aria-labelledby="patient-help-heading">
+      <section class="wrap hub-section" id="patient-help" aria-labelledby="patient-help-heading" tabindex="-1">
         <div class="hub-section-heading">
           <h2 id="patient-help-heading">Need help with your visit?</h2>
           <p>Find the patient portal, billing information, or questions to ask about coverage.</p>
@@ -70,29 +73,125 @@
           <article class="card">
             <h3>Patient portal</h3>
             <p>Open the patient dashboard to review visit and message details.</p>
-            <a class="text-btn" href="../patient/index.html#portal">Open the patient portal</a>
+            <a class="text-btn" href="../patient/index.html?region=florida#portal">Open the patient portal</a>
           </article>
           <article class="card">
             <h3>Pay a bill</h3>
             <p>Review visit charges and billing information.</p>
-            <a class="text-btn" href="../patient/index.html#billing">View billing details</a>
+            <a class="text-btn" href="../patient/index.html?region=florida#billing">View billing details</a>
           </article>
           <article class="card">
             <h3>Insurance and costs</h3>
             <p>Review coverage questions and estimate visit costs.</p>
-            <a href="../patient/index.html#insurance">Explore insurance</a>
-            <a href="../patient/index.html#pricing">Estimate costs</a>
+            <a href="../patient/index.html?region=florida#insurance">Explore insurance</a>
+            <a href="../patient/index.html?region=florida#pricing">Estimate costs</a>
           </article>
         </div>
       </section>
     </div>
+
+    <section class="hub-section wrap" id="regional-details" aria-labelledby="regional-details-title">
+      <div class="hub-section-heading">
+        <h2 id="regional-details-title">Florida visits and coverage</h2>
+        <p>These sample clinics, contacts, and insurance categories show how the regional directory works.</p>
+      </div>
+      <div class="hub-cards">
+        <article class="card">
+          <h3>Visit options</h3>
+          <p>Use Oakridge Health Center to preview same-day urgent care, a heart care consultation, or a video follow-up.</p>
+          <button class="text-btn" type="button" data-region-book hidden>Preview regional appointments</button>
+        </article>
+        <article class="card">
+          <h3>Insurance examples</h3>
+          <p>Employer plan, individual Marketplace plan, and self-pay. Coverage varies by plan and clinic. The demo does not verify insurance.</p>
+          <a class="text-btn" href="../patient/index.html?region=florida#insurance">Review coverage questions</a>
+        </article>
+        <article class="card">
+          <h3>Oakridge Health Center</h3>
+          <p>Sample clinic phone<br><a href="tel:+12025550152">(202) 555-0152</a></p>
+          <a class="text-btn" href="#location-ridge">See hours and arrival details</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="hub-section wrap" id="providers" tabindex="-1" aria-labelledby="providers-heading">
+      <div class="hub-section-heading">
+        <h2 id="providers-heading">Find a provider</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card hub-provider">
+          <img src="../assets/doctor-2.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Ellis Marlowe</h3>
+            <p>Heart Care · <a href="#location-ridge">Oakridge Health Center</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="heart-care" data-clinic="ridge" data-doctor-name="Dr. Ellis Marlowe" aria-label="Book a visit with Dr. Ellis Marlowe" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-5.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Elena Valez</h3>
+            <p>Urgent Care · <a href="#location-ridge">Oakridge Health Center</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="urgent-care" data-clinic="ridge" data-doctor-name="Dr. Elena Valez" aria-label="Book a visit with Dr. Elena Valez" hidden>Book a visit</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<div class="hub-band">
+    <section class="hub-section wrap" id="clinics" tabindex="-1" aria-labelledby="clinics-heading">
+      <div class="hub-section-heading">
+        <h2 id="clinics-heading">Clinics, hours and directions</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card" id="location-ridge" tabindex="-1">
+          <h3>Oakridge Health Center</h3>
+          <p>42 Copperfern Way<br>Monday–Saturday, 8 AM–7 PM</p>
+          <p>Accessible parking beside the main entrance.</p>
+          <p><a href="#service-heart-care">Heart Care</a> · <a href="#service-urgent-care">Urgent Care</a></p>
+          <p><a href="tel:+12025550152">(202) 555-0152</a></p>
+          <button class="text-btn" type="button" data-region-book data-clinic="ridge" hidden>Book at this clinic</button>
+        </article>
+      </div>
+    </section>
+    </div>
+
+    <section class="hub-section wrap" id="visit-options" tabindex="-1" aria-labelledby="visit-options-heading">
+      <div class="hub-section-heading">
+        <h2 id="visit-options-heading">Compare visit options</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card" id="service-heart-care" tabindex="-1">
+          <h3>Heart Care</h3>
+          <p>Heart health consultations and follow-up visits.</p>
+          <p><a href="#location-ridge">Oakridge Health Center</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="heart-care" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-urgent-care" tabindex="-1">
+          <h3>Urgent Care</h3>
+          <p>Same-day care for concerns that are not emergencies.</p>
+          <p><a href="#location-ridge">Oakridge Health Center</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="urgent-care" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-virtual-visits" tabindex="-1">
+          <h3>Virtual Visits</h3>
+          <p>Video appointments for eligible follow-ups.</p>
+          <button class="text-btn" type="button" data-region-book data-service="virtual-visits" hidden>View sample times</button>
+        </article>
+        <article class="card">
+          <h3>Emergency care</h3>
+          <p>In a life-threatening emergency, call your local emergency number.</p>
+        </article>
+      </div>
+    </section>
   </main>
   <footer class="hub-footer">
     <div class="wrap">
       <nav class="hub-actions" aria-label="More Northmere pages">
         <a href="../regions.html">All regions</a>
-        <a href="../index.html#doctors">Find a provider</a>
-        <a href="../es/index.html" lang="es" hreflang="es">Español</a>
+        <a href="#providers">Find a provider</a>
+        <a href="../es/regions/florida.html" lang="es" hreflang="es">Español</a>
+        <a href="../accessibility.html">Accessibility Statement</a>
       </nav>
       <p class="footer-note">Website by Sigmetix.</p>
     </div>

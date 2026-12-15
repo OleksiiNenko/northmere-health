@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find providers and clinics, explore care services, and review visit options.">
   <title>Ohio Care Network | Northmere Health</title>
+  <link rel="alternate" hreflang="es" href="../es/regions/ohio.html">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="hub.css">
+  <script src="../appointments.js" defer></script>
 </head>
-<body class="region-hub hub-ohio">
+<body class="region-hub hub-ohio" data-appointment-region="ohio" data-appointment-label="Ohio">
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="hub-header">
+  <header class="hub-header" id="top" tabindex="-1">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
       <nav aria-label="Regional navigation">
         <a href="#services">Services</a>
         <a href="#patient-help">Patients and visitors</a>
         <a href="../regions.html">All regions</a>
+        <a href="../es/regions/ohio.html" lang="es" hreflang="es">Español</a>
       </nav>
     </div>
   </header>
@@ -30,9 +33,9 @@
           <p>Explore neighborhood clinics, compare services, and find in-person or virtual visit options.</p>
         </div>
         <nav class="hub-actions hub-action-band" aria-label="Popular actions">
-          <a class="btn" href="../index.html#doctors">Our Providers</a>
-          <a class="btn" href="../index.html#locations">Locations &amp; Directions</a>
-          <a class="btn primary" href="../index.html#appointments">Appointments</a>
+          <a class="btn" href="#providers">Our Providers</a>
+          <a class="btn" href="#clinics">Locations &amp; Directions</a>
+          <button class="btn primary" id="appointments" type="button" data-region-book hidden>Appointments</button>
         </nav>
         <div class="hub-hero-media">
           <img src="../assets/region-ohio.webp" width="840" height="840" alt="">
@@ -40,41 +43,41 @@
       </div>
     </section>
 
-    <section class="hub-section wrap" id="services" aria-labelledby="services-title">
+    <section class="hub-section wrap" id="services" aria-labelledby="services-title" tabindex="-1">
       <div class="hub-section-heading">
         <h2 id="services-title">Browse care services</h2>
         <p>Find clinics and visit options for each service.</p>
       </div>
       <div class="hub-cards hub-cards-compact">
         <article class="card">
-          <h3><a href="../resources/primary-care.html">Primary Care</a></h3>
+          <h3><a href="#service-primary-care">Primary Care</a></h3>
           <p>Routine visits and ongoing care.</p>
         </article>
         <article class="card">
-          <h3><a href="../resources/heart-care.html">Heart Care</a></h3>
+          <h3><a href="#service-heart-care">Heart Care</a></h3>
           <p>Heart health consultations and follow-up.</p>
         </article>
         <article class="card">
-          <h3><a href="../resources/pediatrics.html">Pediatrics</a></h3>
+          <h3><a href="#service-pediatrics">Pediatrics</a></h3>
           <p>Care and checkups for children and teens.</p>
         </article>
         <article class="card">
-          <h3><a href="../resources/orthopedics.html">Orthopedics</a></h3>
+          <h3><a href="#service-orthopedics">Orthopedics</a></h3>
           <p>Visits for joint and movement concerns.</p>
         </article>
         <article class="card">
-          <h3><a href="../resources/urgent-care.html">Urgent Care</a></h3>
+          <h3><a href="#service-urgent-care">Urgent Care</a></h3>
           <p>Same-day visit options.</p>
         </article>
         <article class="card">
-          <h3><a href="../resources/virtual-visits.html">Virtual Visits</a></h3>
+          <h3><a href="#service-virtual-visits">Virtual Visits</a></h3>
           <p>Explore video follow-up options.</p>
         </article>
       </div>
     </section>
 
     <div class="locations">
-      <section class="hub-section wrap" id="patient-help" aria-labelledby="patient-help-title">
+      <section class="hub-section wrap" id="patient-help" aria-labelledby="patient-help-title" tabindex="-1">
         <div class="hub-section-heading">
           <h2 id="patient-help-title">Not Sure Where To Go for Care?</h2>
           <p>Choose a visit type or find practical information before you arrive.</p>
@@ -82,30 +85,191 @@
         <div class="grid two">
           <article class="support">
             <h3>Get Care</h3>
-            <a href="../index.html#care">Compare visit options</a>
-            <a href="../index.html#appointments">Plan a visit</a>
-            <a href="../index.html#patients">Explore a virtual second opinion</a>
+            <a href="#visit-options">Compare visit options</a>
+            <button type="button" data-region-book hidden>Plan a visit</button>
+            <a href="../patient/index.html?region=ohio#second-opinion">Explore a virtual second opinion</a>
           </article>
           <article class="support">
             <h3>Need Help?</h3>
-            <a href="../patient/index.html#billing">View billing details</a>
-            <a href="../patient/index.html#portal">Open the patient portal</a>
-            <a href="../index.html#patients">Find medical records information</a>
+            <a href="../patient/index.html?region=ohio#billing">View billing details</a>
+            <a href="../patient/index.html?region=ohio#portal">Open the patient portal</a>
+            <a href="../patient/index.html?region=ohio#records">Find medical records information</a>
           </article>
         </div>
       </section>
     </div>
+
+    <section class="hub-section wrap" id="regional-details" aria-labelledby="regional-details-title">
+      <div class="hub-section-heading">
+        <h2 id="regional-details-title">Ohio visits and coverage</h2>
+        <p>These sample clinics, contacts, and insurance categories show how the regional directory works.</p>
+      </div>
+      <div class="hub-cards">
+        <article class="card">
+          <h3>Visit options</h3>
+          <p>Start with family care at Westmere Clinic, or compare appointments at Harbor Clinic and Oakridge Health Center.</p>
+          <button class="text-btn" type="button" data-region-book hidden>Preview regional appointments</button>
+        </article>
+        <article class="card">
+          <h3>Insurance examples</h3>
+          <p>Employer plan, Medicare Advantage, and self-pay. Coverage varies by plan and clinic. The demo does not verify insurance.</p>
+          <a class="text-btn" href="../patient/index.html?region=ohio#insurance">Review coverage questions</a>
+        </article>
+        <article class="card">
+          <h3>Westmere Clinic</h3>
+          <p>Sample clinic phone<br><a href="tel:+12025550178">(202) 555-0178</a></p>
+          <a class="text-btn" href="#location-west">See hours and arrival details</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="hub-section wrap" id="providers" tabindex="-1" aria-labelledby="providers-heading">
+      <div class="hub-section-heading">
+        <h2 id="providers-heading">Find a provider</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card hub-provider">
+          <img src="../assets/doctor-1.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Mira Avelen</h3>
+            <p>Primary Care · <a href="#location-harbor">Harbor Clinic</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="primary-care" data-clinic="harbor" data-doctor-name="Dr. Mira Avelen" aria-label="Book a visit with Dr. Mira Avelen" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-2.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Ellis Marlowe</h3>
+            <p>Heart Care · <a href="#location-ridge">Oakridge Health Center</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="heart-care" data-clinic="ridge" data-doctor-name="Dr. Ellis Marlowe" aria-label="Book a visit with Dr. Ellis Marlowe" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-3.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Hana Bellin</h3>
+            <p>Pediatrics · <a href="#location-west">Westmere Clinic</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="pediatrics" data-clinic="west" data-doctor-name="Dr. Hana Bellin" aria-label="Book a visit with Dr. Hana Bellin" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-4.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Rami Selwyn</h3>
+            <p>Orthopedics · <a href="#location-harbor">Harbor Clinic</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="orthopedics" data-clinic="harbor" data-doctor-name="Dr. Rami Selwyn" aria-label="Book a visit with Dr. Rami Selwyn" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-5.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Elena Valez</h3>
+            <p>Urgent Care · <a href="#location-ridge">Oakridge Health Center</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="urgent-care" data-clinic="ridge" data-doctor-name="Dr. Elena Valez" aria-label="Book a visit with Dr. Elena Valez" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-6.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Rowan Ellery</h3>
+            <p>Primary Care · <a href="#location-west">Westmere Clinic</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="primary-care" data-clinic="west" data-doctor-name="Dr. Rowan Ellery" aria-label="Book a visit with Dr. Rowan Ellery" hidden>Book a visit</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<div class="hub-band">
+    <section class="hub-section wrap" id="clinics" tabindex="-1" aria-labelledby="clinics-heading">
+      <div class="hub-section-heading">
+        <h2 id="clinics-heading">Clinics, hours and directions</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card" id="location-west" tabindex="-1">
+          <h3>Westmere Clinic</h3>
+          <p>7 Alderquay Court<br>Monday–Friday, 9 AM–5 PM</p>
+          <p>Step-free reception through the courtyard entrance.</p>
+          <p><a href="#service-pediatrics">Pediatrics</a> · <a href="#service-primary-care">Primary Care</a></p>
+          <p><a href="tel:+12025550178">(202) 555-0178</a></p>
+          <button class="text-btn" type="button" data-region-book data-clinic="west" hidden>Book at this clinic</button>
+        </article>
+        <article class="card" id="location-harbor" tabindex="-1">
+          <h3>Harbor Clinic</h3>
+          <p>18 Ternwalk Lane<br>Monday–Friday, 8 AM–6 PM</p>
+          <p>Step-free entry from Ternwalk Lane.</p>
+          <p><a href="#service-primary-care">Primary Care</a> · <a href="#service-orthopedics">Orthopedics</a></p>
+          <p><a href="tel:+12025550146">(202) 555-0146</a></p>
+          <button class="text-btn" type="button" data-region-book data-clinic="harbor" hidden>Book at this clinic</button>
+        </article>
+        <article class="card" id="location-ridge" tabindex="-1">
+          <h3>Oakridge Health Center</h3>
+          <p>42 Copperfern Way<br>Monday–Saturday, 8 AM–7 PM</p>
+          <p>Accessible parking beside the main entrance.</p>
+          <p><a href="#service-heart-care">Heart Care</a> · <a href="#service-urgent-care">Urgent Care</a></p>
+          <p><a href="tel:+12025550152">(202) 555-0152</a></p>
+          <button class="text-btn" type="button" data-region-book data-clinic="ridge" hidden>Book at this clinic</button>
+        </article>
+      </div>
+    </section>
+    </div>
+
+    <section class="hub-section wrap" id="visit-options" tabindex="-1" aria-labelledby="visit-options-heading">
+      <div class="hub-section-heading">
+        <h2 id="visit-options-heading">Compare visit options</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card" id="service-primary-care" tabindex="-1">
+          <h3>Primary Care</h3>
+          <p>Routine checkups, preventive visits and ongoing care.</p>
+          <p><a href="#location-west">Westmere Clinic</a> · <a href="#location-harbor">Harbor Clinic</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="primary-care" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-heart-care" tabindex="-1">
+          <h3>Heart Care</h3>
+          <p>Heart health consultations and follow-up visits.</p>
+          <p><a href="#location-ridge">Oakridge Health Center</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="heart-care" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-pediatrics" tabindex="-1">
+          <h3>Pediatrics</h3>
+          <p>Checkups and ongoing care for children and teens.</p>
+          <p><a href="#location-west">Westmere Clinic</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="pediatrics" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-orthopedics" tabindex="-1">
+          <h3>Orthopedics</h3>
+          <p>Visits for joint and movement concerns.</p>
+          <p><a href="#location-harbor">Harbor Clinic</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="orthopedics" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-urgent-care" tabindex="-1">
+          <h3>Urgent Care</h3>
+          <p>Same-day care for concerns that are not emergencies.</p>
+          <p><a href="#location-ridge">Oakridge Health Center</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="urgent-care" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-virtual-visits" tabindex="-1">
+          <h3>Virtual Visits</h3>
+          <p>Video appointments for eligible follow-ups.</p>
+          <button class="text-btn" type="button" data-region-book data-service="virtual-visits" hidden>View sample times</button>
+        </article>
+        <article class="card">
+          <h3>Emergency care</h3>
+          <p>In a life-threatening emergency, call your local emergency number.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="hub-footer">
     <div class="wrap">
-      <a class="brand" href="../index.html">Northmere Health</a>
+      <a class="brand" href="#top">Northmere Health</a>
       <div class="footer-grid">
-        <div><h2>Get Care</h2><a href="../index.html#appointments">Appointments</a><a href="../resources/virtual-visits.html">Virtual Visits</a></div>
-        <div><h2>Patients and Visitors</h2><a href="../patient/index.html#portal">Patient Portal</a><a href="../resources/index.html">Health Library</a></div>
-        <div><h2>Billing and Insurance</h2><a href="../patient/index.html#pricing">Price Transparency</a><a href="../patient/index.html#assistance">Financial Assistance</a></div>
-        <div><h2>Northmere Health</h2><a href="../index.html#locations">Locations and Directions</a><a href="../regions.html">All regions</a></div>
-        <div><h2>Site Information</h2><a href="../patient/index.html#nondiscrimination">Nondiscrimination Notice</a><a href="../es/index.html" lang="es" hreflang="es">Español</a></div>
+        <div><h2>Get Care</h2><button type="button" data-region-book hidden>Appointments</button><a href="#service-virtual-visits">Virtual Visits</a></div>
+        <div><h2>Patients and Visitors</h2><a href="../patient/index.html?region=ohio#portal">Patient Portal</a><a href="../resources/index.html">Health Library</a></div>
+        <div><h2>Billing and Insurance</h2><a href="../patient/index.html?region=ohio#pricing">Price Transparency</a><a href="../patient/index.html?region=ohio#assistance">Financial Assistance</a></div>
+        <div><h2>Northmere Health</h2><a href="#clinics">Locations and Directions</a><a href="../regions.html">All regions</a></div>
+        <div><h2>Site Information</h2><a href="../accessibility.html">Accessibility Statement</a><a href="../patient/index.html?region=ohio#nondiscrimination">Nondiscrimination Notice</a><a href="../es/regions/ohio.html" lang="es" hreflang="es">Español</a></div>
       </div>
       <p class="footer-note">Website by Sigmetix.</p>
     </div>

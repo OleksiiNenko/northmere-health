@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find Harbor Clinic directions, hours, entrance information, and visit options.">
   <title>Nevada Clinic and Directions | Northmere Health</title>
+  <link rel="alternate" hreflang="es" href="../es/regions/nevada.html">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="hub.css">
+  <script src="../appointments.js" defer></script>
 </head>
-<body class="region-hub hub-nevada">
+<body class="region-hub hub-nevada" data-appointment-region="nevada" data-appointment-label="Nevada">
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="hub-header">
+  <header class="hub-header" id="top" tabindex="-1">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
       <nav aria-label="Regional navigation">
         <a href="#visit">Clinic and directions</a>
         <a href="#specialties">Specialty care</a>
         <a href="../regions.html">All regions</a>
+        <a href="../es/regions/nevada.html" lang="es" hreflang="es">Español</a>
       </nav>
     </div>
   </header>
@@ -30,7 +33,7 @@
           <p>Find the entrance, check the hours, and explore specialty visit options.</p>
           <div class="hub-actions">
             <a class="btn primary" href="#visit">Location and directions</a>
-            <a class="btn" href="../index.html#appointments">Appointments</a>
+            <button class="btn" id="appointments" type="button" data-region-book hidden>Appointments</button>
           </div>
         </div>
         <div class="hub-hero-media">
@@ -40,7 +43,7 @@
     </section>
 
     <div class="hub-band">
-      <section class="hub-section wrap" id="visit" aria-labelledby="visit-title">
+      <section class="hub-section wrap" id="visit" aria-labelledby="visit-title" tabindex="-1">
         <div class="hub-section-heading">
           <h2 id="visit-title">Arriving at Harbor Clinic</h2>
           <p>Review the address, hours, and entrance information.</p>
@@ -50,11 +53,11 @@
           <div><dt>Clinic hours</dt><dd>Monday–Friday, 8 AM–6 PM</dd></div>
           <div><dt>Entrance</dt><dd>Step-free entry from Ternwalk Lane.</dd></div>
         </dl>
-        <p><a href="../index.html#location-harbor">View the Harbor Clinic listing</a></p>
+        <p><a href="#location-harbor">View the Harbor Clinic listing</a></p>
       </section>
     </div>
 
-    <section class="hub-section wrap" id="specialties" aria-labelledby="specialties-title">
+    <section class="hub-section wrap" id="specialties" aria-labelledby="specialties-title" tabindex="-1">
       <div class="hub-section-heading">
         <h2 id="specialties-title">Care paths at this clinic</h2>
         <p>Explore services and find a provider for your visit.</p>
@@ -63,17 +66,17 @@
         <article class="card">
           <h3>Orthopedics</h3>
           <p>Explore appointments for joint and movement concerns.</p>
-          <a class="text-btn" href="../resources/orthopedics.html">See orthopedics visits</a>
+          <a class="text-btn" href="#service-orthopedics">See orthopedics visits</a>
         </article>
         <article class="card">
           <h3>Primary care</h3>
           <p>See how a routine visit or follow-up fits into ongoing care.</p>
-          <a class="text-btn" href="../resources/primary-care.html">See primary care visits</a>
+          <a class="text-btn" href="#service-primary-care">See primary care visits</a>
         </article>
         <article class="card">
           <h3>Care team</h3>
           <p>Use location and specialty filters to find a provider.</p>
-          <a class="text-btn" href="../index.html#doctors">Browse the provider directory</a>
+          <a class="text-btn" href="#providers">Browse the provider directory</a>
         </article>
       </div>
     </section>
@@ -83,20 +86,116 @@
         <div class="hub-section-heading"><h2 id="before-visit-title">Before your visit</h2></div>
         <ol class="hub-cards">
           <li class="card"><h3>Check your arrival details</h3><p>Review the hours and step-free entrance.</p><a href="#visit">Review clinic information</a></li>
-          <li class="card"><h3>Choose your visit type</h3><p>Choose a visit type, location, and time.</p><a href="../index.html#appointments">View appointments</a></li>
-          <li class="card"><h3>Review your visit summary</h3><p>See where visit information appears in the patient portal.</p><a href="../patient/index.html#portal">Open the patient portal</a></li>
+          <li class="card"><h3>Choose your visit type</h3><p>Choose a visit type, location, and time.</p><button type="button" data-region-book hidden>View appointments</button></li>
+          <li class="card"><h3>Review your visit summary</h3><p>See where visit information appears in the patient portal.</p><a href="../patient/index.html?region=nevada#portal">Open the patient portal</a></li>
         </ol>
       </section>
     </div>
+
+    <section class="hub-section wrap" id="regional-details" aria-labelledby="regional-details-title">
+      <div class="hub-section-heading">
+        <h2 id="regional-details-title">Nevada visits and coverage</h2>
+        <p>These sample clinics, contacts, and insurance categories show how the regional directory works.</p>
+      </div>
+      <div class="hub-cards">
+        <article class="card">
+          <h3>Visit options</h3>
+          <p>Use Harbor Clinic to preview an in-person primary care or orthopaedics visit. Check the entrance and clinic hours above before trying the booking form.</p>
+          <button class="text-btn" type="button" data-region-book hidden>Preview regional appointments</button>
+        </article>
+        <article class="card">
+          <h3>Insurance examples</h3>
+          <p>Employer plan, individual Marketplace plan, and self-pay. Coverage varies by plan and clinic. The demo does not verify insurance.</p>
+          <a class="text-btn" href="../patient/index.html?region=nevada#insurance">Review coverage questions</a>
+        </article>
+        <article class="card">
+          <h3>Harbor Clinic</h3>
+          <p>Sample clinic phone<br><a href="tel:+12025550146">(202) 555-0146</a></p>
+          <a class="text-btn" href="#location-harbor">See hours and arrival details</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="hub-section wrap" id="providers" tabindex="-1" aria-labelledby="providers-heading">
+      <div class="hub-section-heading">
+        <h2 id="providers-heading">Find a provider</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card hub-provider">
+          <img src="../assets/doctor-1.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Mira Avelen</h3>
+            <p>Primary Care · <a href="#location-harbor">Harbor Clinic</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="primary-care" data-clinic="harbor" data-doctor-name="Dr. Mira Avelen" aria-label="Book a visit with Dr. Mira Avelen" hidden>Book a visit</button>
+          </div>
+        </article>
+        <article class="card hub-provider">
+          <img src="../assets/doctor-4.webp" alt="" width="440" height="440" loading="lazy">
+          <div>
+            <h3>Dr. Rami Selwyn</h3>
+            <p>Orthopedics · <a href="#location-harbor">Harbor Clinic</a></p>
+            <button class="text-btn" type="button" data-region-book data-service="orthopedics" data-clinic="harbor" data-doctor-name="Dr. Rami Selwyn" aria-label="Book a visit with Dr. Rami Selwyn" hidden>Book a visit</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<div class="hub-band">
+    <section class="hub-section wrap" id="clinics" tabindex="-1" aria-labelledby="clinics-heading">
+      <div class="hub-section-heading">
+        <h2 id="clinics-heading">Clinics, hours and directions</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card" id="location-harbor" tabindex="-1">
+          <h3>Harbor Clinic</h3>
+          <p>18 Ternwalk Lane<br>Monday–Friday, 8 AM–6 PM</p>
+          <p>Step-free entry from Ternwalk Lane.</p>
+          <p><a href="#service-primary-care">Primary Care</a> · <a href="#service-orthopedics">Orthopedics</a></p>
+          <p><a href="tel:+12025550146">(202) 555-0146</a></p>
+          <button class="text-btn" type="button" data-region-book data-clinic="harbor" hidden>Book at this clinic</button>
+        </article>
+      </div>
+    </section>
+    </div>
+
+    <section class="hub-section wrap" id="visit-options" tabindex="-1" aria-labelledby="visit-options-heading">
+      <div class="hub-section-heading">
+        <h2 id="visit-options-heading">Compare visit options</h2>
+      </div>
+      <div class="hub-cards">
+        <article class="card" id="service-primary-care" tabindex="-1">
+          <h3>Primary Care</h3>
+          <p>Routine checkups, preventive visits and ongoing care.</p>
+          <p><a href="#location-harbor">Harbor Clinic</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="primary-care" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-orthopedics" tabindex="-1">
+          <h3>Orthopedics</h3>
+          <p>Visits for joint and movement concerns.</p>
+          <p><a href="#location-harbor">Harbor Clinic</a></p>
+          <button class="text-btn" type="button" data-region-book data-service="orthopedics" hidden>View sample times</button>
+        </article>
+        <article class="card" id="service-virtual-visits" tabindex="-1">
+          <h3>Virtual Visits</h3>
+          <p>Video appointments for eligible follow-ups.</p>
+          <button class="text-btn" type="button" data-region-book data-service="virtual-visits" hidden>View sample times</button>
+        </article>
+        <article class="card">
+          <h3>Emergency care</h3>
+          <p>In a life-threatening emergency, call your local emergency number.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="hub-footer">
     <div class="wrap">
-      <a class="brand" href="../index.html">Northmere Health</a>
+      <a class="brand" href="#top">Northmere Health</a>
       <nav aria-label="Related links">
         <a href="../regions.html">All regions</a>
-        <a href="../index.html#locations">Locations and directions</a>
-        <a href="../patient/index.html#rights">Patient resources</a>
+        <a href="#clinics">Locations and directions</a>
+        <a href="../patient/index.html?region=nevada#rights">Patient resources</a>
+        <a href="../accessibility.html">Accessibility Statement</a>
       </nav>
       <p class="footer-note">Website by Sigmetix.</p>
     </div>

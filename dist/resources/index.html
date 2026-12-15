@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse health topics, medicines, and care services.">
   <title>Health resources | Northmere Health</title>
+  <link rel="alternate" hreflang="es" href="../es/resources/index.html">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="resources.css">
   <script type="application/ld+json">
@@ -13,7 +14,49 @@
   "@type": "CollectionPage",
   "name": "Health resources",
   "description": "Browse health topics, medicines, and care services.",
-  "inLanguage": "en"
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "ItemList",
+      "name": "Conditions A–Z",
+      "numberOfItems": 7,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Allergies", "url": "allergies.html" },
+        { "@type": "ListItem", "position": 2, "name": "Arthritis", "url": "arthritis.html" },
+        { "@type": "ListItem", "position": 3, "name": "Asthma", "url": "asthma.html" },
+        { "@type": "ListItem", "position": 4, "name": "GERD", "url": "gerd.html" },
+        { "@type": "ListItem", "position": 5, "name": "High Blood Pressure", "url": "high-blood-pressure.html" },
+        { "@type": "ListItem", "position": 6, "name": "Migraine", "url": "migraine.html" },
+        { "@type": "ListItem", "position": 7, "name": "Type 2 Diabetes", "url": "type-2-diabetes.html" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Medicines A–Z",
+      "numberOfItems": 6,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Acetaminophen", "url": "acetaminophen.html" },
+        { "@type": "ListItem", "position": 2, "name": "Cetirizine", "url": "cetirizine.html" },
+        { "@type": "ListItem", "position": 3, "name": "Ibuprofen", "url": "ibuprofen.html" },
+        { "@type": "ListItem", "position": 4, "name": "Loratadine", "url": "loratadine.html" },
+        { "@type": "ListItem", "position": 5, "name": "Naproxen", "url": "naproxen.html" },
+        { "@type": "ListItem", "position": 6, "name": "Omeprazole", "url": "omeprazole.html" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Care services A–Z",
+      "numberOfItems": 6,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Heart Care", "url": "heart-care.html" },
+        { "@type": "ListItem", "position": 2, "name": "Orthopedics", "url": "orthopedics.html" },
+        { "@type": "ListItem", "position": 3, "name": "Pediatrics", "url": "pediatrics.html" },
+        { "@type": "ListItem", "position": 4, "name": "Primary Care", "url": "primary-care.html" },
+        { "@type": "ListItem", "position": 5, "name": "Urgent Care", "url": "urgent-care.html" },
+        { "@type": "ListItem", "position": 6, "name": "Virtual Visits", "url": "virtual-visits.html" }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -26,7 +69,8 @@
         <a href="index.html#conditions">Conditions</a>
         <a href="index.html#medicines">Medicines</a>
         <a href="index.html#services">Services</a>
-        <a href="../es/index.html" lang="es" hreflang="es">Español</a>
+        <a href="../search.html">Search</a>
+        <a href="../es/resources/index.html" lang="es" hreflang="es">Español</a>
       </nav>
     </div>
   </header>
@@ -40,32 +84,124 @@
     </section>
     <section class="wrap resources-section" id="conditions">
       <h2>Conditions A–Z</h2>
-      <nav class="resources-letters" aria-label="Conditions A–Z letter index"><a href="#conditions-a">A</a><a href="#conditions-h">H</a></nav>
-      <div class="grid two">
-        <section id="conditions-a" aria-label="A"><article class="card"><h3><a href="asthma.html">Asthma</a></h3><p>Asthma is a long-term lung condition that affects the airways. Those airways may swell or narrow, making it harder to breathe.</p></article></section>
-        <section id="conditions-h" aria-label="H"><article class="card"><h3><a href="high-blood-pressure.html">High Blood Pressure</a></h3><p>High blood pressure, also called hypertension, means pressure in the arteries stays elevated. It often has no noticeable symptoms.</p></article></section>
+      <p>Browse Northmere’s selection of conditions, or look up more topics in the full MedlinePlus index.</p>
+      <nav class="resources-letters" aria-label="Conditions A–Z letter index"><a href="#conditions-a">A</a><a href="#conditions-g">G</a><a href="#conditions-h">H</a><a href="#conditions-m">M</a><a href="#conditions-t">T</a></nav>
+      <div class="resources-catalog">
+        <section class="resources-letter-group" id="conditions-a" tabindex="-1" aria-labelledby="conditions-letter-a">
+          <h3 id="conditions-letter-a">A</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="allergies.html">Allergies</a></h4><p>Learn about common allergy triggers and the different types of allergy tests.</p></li>
+            <li class="card"><h4><a href="arthritis.html">Arthritis</a></h4><p>Explore conditions that cause inflammation in the joints.</p></li>
+            <li class="card"><h4><a href="asthma.html">Asthma</a></h4><p>Read about a long-term lung condition that affects the airways.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="conditions-g" tabindex="-1" aria-labelledby="conditions-letter-g">
+          <h3 id="conditions-letter-g">G</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="gerd.html">GERD</a></h4><p>Learn about gastroesophageal reflux disease, a long-term form of reflux.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="conditions-h" tabindex="-1" aria-labelledby="conditions-letter-h">
+          <h3 id="conditions-letter-h">H</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="high-blood-pressure.html">High Blood Pressure</a></h4><p>Learn about blood pressure, also called hypertension when it stays elevated.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="conditions-m" tabindex="-1" aria-labelledby="conditions-letter-m">
+          <h3 id="conditions-letter-m">M</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="migraine.html">Migraine</a></h4><p>Learn about recurring migraine attacks and the symptoms that can accompany them.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="conditions-t" tabindex="-1" aria-labelledby="conditions-letter-t">
+          <h3 id="conditions-letter-t">T</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="type-2-diabetes.html">Type 2 Diabetes</a></h4><p>Read about a form of diabetes that causes blood sugar to stay too high.</p></li>
+          </ul>
+        </section>
       </div>
-      <p><a href="https://medlineplus.gov/healthtopics.html">Browse more health topics at MedlinePlus</a></p>
+      <p class="resources-directory"><a href="https://medlineplus.gov/all_healthtopics.html">Browse the full health topics A–Z at MedlinePlus</a></p>
     </section>
     <section class="wrap resources-section" id="medicines">
       <h2>Medicines A–Z</h2>
-      <nav class="resources-letters" aria-label="Medicines A–Z letter index"><a href="#medicines-a">A</a><a href="#medicines-i">I</a></nav>
-      <div class="grid two">
-        <section id="medicines-a" aria-label="A"><article class="card"><h3><a href="acetaminophen.html">Acetaminophen</a></h3><p>Acetaminophen is a pain reliever and fever reducer. It is also an ingredient in some combination products.</p></article></section>
-        <section id="medicines-i" aria-label="I"><article class="card"><h3><a href="ibuprofen.html">Ibuprofen</a></h3><p>Ibuprofen is a nonsteroidal anti-inflammatory drug, or NSAID. MedlinePlus explains its uses, precautions, and possible side effects.</p></article></section>
+      <p>Browse Northmere’s selection of medicines, or look up more medicines in the MedlinePlus directory.</p>
+      <nav class="resources-letters" aria-label="Medicines A–Z letter index"><a href="#medicines-a">A</a><a href="#medicines-c">C</a><a href="#medicines-i">I</a><a href="#medicines-l">L</a><a href="#medicines-n">N</a><a href="#medicines-o">O</a></nav>
+      <div class="resources-catalog">
+        <section class="resources-letter-group" id="medicines-a" tabindex="-1" aria-labelledby="medicines-letter-a">
+          <h3 id="medicines-letter-a">A</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="acetaminophen.html">Acetaminophen</a></h4><p>Look up information about this ingredient in pain and fever medicines.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="medicines-c" tabindex="-1" aria-labelledby="medicines-letter-c">
+          <h3 id="medicines-letter-c">C</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="cetirizine.html">Cetirizine</a></h4><p>Read patient information about this antihistamine and the forms in which it is sold.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="medicines-i" tabindex="-1" aria-labelledby="medicines-letter-i">
+          <h3 id="medicines-letter-i">I</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="ibuprofen.html">Ibuprofen</a></h4><p>Look up uses and precautions for this anti-inflammatory medicine.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="medicines-l" tabindex="-1" aria-labelledby="medicines-letter-l">
+          <h3 id="medicines-letter-l">L</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="loratadine.html">Loratadine</a></h4><p>Read patient information about this antihistamine used for allergy symptoms.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="medicines-n" tabindex="-1" aria-labelledby="medicines-letter-n">
+          <h3 id="medicines-letter-n">N</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="naproxen.html">Naproxen</a></h4><p>Find the patient information for this anti-inflammatory medicine, including its warnings.</p></li>
+          </ul>
+        </section>
+        <section class="resources-letter-group" id="medicines-o" tabindex="-1" aria-labelledby="medicines-letter-o">
+          <h3 id="medicines-letter-o">O</h3>
+          <ul class="resources-catalog-list">
+            <li class="card"><h4><a href="omeprazole.html">Omeprazole</a></h4><p>Read about this medicine that reduces how much acid the stomach makes.</p></li>
+          </ul>
+        </section>
       </div>
-      <p><a href="https://medlineplus.gov/druginformation.html">Browse more medicines at MedlinePlus</a></p>
+      <p class="resources-directory"><a href="https://medlineplus.gov/druginfo/meds/index.html">Browse the full A–Z medicine index at MedlinePlus</a></p>
     </section>
     <div class="band">
       <section class="wrap resources-section" id="services">
-        <h2>Care services</h2>
-        <div class="grid three">
-        <article class="card"><h3><a href="primary-care.html">Primary Care</a></h3><p>Routine visits, preventive care, and ongoing support.</p></article>
-        <article class="card"><h3><a href="heart-care.html">Heart Care</a></h3><p>Consultations and follow-up for heart health.</p></article>
-        <article class="card"><h3><a href="pediatrics.html">Pediatrics</a></h3><p>Checkups and ongoing care for children and teens.</p></article>
-        <article class="card"><h3><a href="orthopedics.html">Orthopedics</a></h3><p>Appointments for joint and movement concerns.</p></article>
-        <article class="card"><h3><a href="urgent-care.html">Urgent Care</a></h3><p>Same-day visits for non-emergency concerns.</p></article>
-        <article class="card"><h3><a href="virtual-visits.html">Virtual Visits</a></h3><p>Video appointments for eligible follow-ups.</p></article>
+        <h2>Care services A–Z</h2>
+        <nav class="resources-letters" aria-label="Care services A–Z letter index"><a href="#services-h">H</a><a href="#services-o">O</a><a href="#services-p">P</a><a href="#services-u">U</a><a href="#services-v">V</a></nav>
+        <div class="resources-catalog">
+          <section class="resources-letter-group" id="services-h" tabindex="-1" aria-labelledby="services-h-heading">
+            <h3 id="services-h-heading">H</h3>
+            <ul class="resources-catalog-list">
+              <li class="card"><h4><a href="heart-care.html">Heart Care</a></h4><p>Consultations and follow-up for heart health.</p></li>
+            </ul>
+          </section>
+          <section class="resources-letter-group" id="services-o" tabindex="-1" aria-labelledby="services-o-heading">
+            <h3 id="services-o-heading">O</h3>
+            <ul class="resources-catalog-list">
+              <li class="card"><h4><a href="orthopedics.html">Orthopedics</a></h4><p>Appointments for joint and movement concerns.</p></li>
+            </ul>
+          </section>
+          <section class="resources-letter-group" id="services-p" tabindex="-1" aria-labelledby="services-p-heading">
+            <h3 id="services-p-heading">P</h3>
+            <ul class="resources-catalog-list">
+              <li class="card"><h4><a href="pediatrics.html">Pediatrics</a></h4><p>Checkups and ongoing care for children and teens.</p></li>
+              <li class="card"><h4><a href="primary-care.html">Primary Care</a></h4><p>Routine visits, preventive care, and ongoing support.</p></li>
+            </ul>
+          </section>
+          <section class="resources-letter-group" id="services-u" tabindex="-1" aria-labelledby="services-u-heading">
+            <h3 id="services-u-heading">U</h3>
+            <ul class="resources-catalog-list">
+              <li class="card"><h4><a href="urgent-care.html">Urgent Care</a></h4><p>Same-day visits for non-emergency concerns.</p></li>
+            </ul>
+          </section>
+          <section class="resources-letter-group" id="services-v" tabindex="-1" aria-labelledby="services-v-heading">
+            <h3 id="services-v-heading">V</h3>
+            <ul class="resources-catalog-list">
+              <li class="card"><h4><a href="virtual-visits.html">Virtual Visits</a></h4><p>Video appointments for eligible follow-ups.</p></li>
+            </ul>
+          </section>
         </div>
       </section>
     </div>
@@ -74,6 +210,7 @@
     <div class="wrap resources-footer">
       <p>Website by Sigmetix.</p>
       <a href="editorial.html">Editorial policy</a>
+      <a href="../accessibility.html">Accessibility</a>
       <a href="../index.html">Northmere home</a>
     </div>
   </footer>

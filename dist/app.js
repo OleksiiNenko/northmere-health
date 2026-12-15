@@ -13,7 +13,17 @@ const icons = {
 const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>';
 document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = icon(node.dataset.icon); });
 
-const clinics = Array.from(document.querySelectorAll("#location-cards article"), (entry) => ({
+
+const isSpanish = document.documentElement.lang === "es";
+const t = (english, spanish) => isSpanish ? spanish : english;
+const params = new URLSearchParams(location.search);
+const regionKey = params.get("region");
+const regionLink = [...document.querySelectorAll("[data-booking-region]")].find(
+  (link) => link.dataset.bookingRegion === regionKey
+);
+const activeRegion = regionLink?.textContent.trim();
+const clinicCards = [...document.querySelectorAll("#location-cards article")];
+const clinics = new Map(clinicCards.map((entry) => [entry.dataset.clinic, {
   id: entry.dataset.clinic,
   name: entry.querySelector("h3").textContent,
   region: entry.querySelector(".clinic-region").textContent,
@@ -22,190 +32,137 @@ const clinics = Array.from(document.querySelectorAll("#location-cards article"),
   access: entry.querySelector(".clinic-access").textContent,
   phone: entry.querySelector(".clinic-phone").textContent,
   phoneLink: entry.querySelector(".clinic-phone").getAttribute("href")
-}));
-const services = [
-  { name: "Primary Care", icon: "cross", text: "Routine visits, preventive care and ongoing support." },
-  { name: "Heart Care", icon: "heart", text: "Consultations and follow-up for heart health." },
-  { name: "Pediatrics", icon: "person", text: "Checkups and ongoing care for children and teens." },
-  { name: "Orthopedics", icon: "activity", text: "Appointments for joint and movement concerns." },
-  { name: "Urgent Care", icon: "calendar", text: "Same-day visits for non-emergency concerns." },
-  { name: "Virtual Visits", icon: "screen", text: "Video appointments for eligible follow-ups." }
-];
-const doctors = Array.from(document.querySelectorAll("#doctor-cards article"), (entry) => ({
+}]));
+const scopedClinics = (regionalClinics.get(regionKey) ?? [...clinics.keys()]).map((id) => clinics.get(id));
+const clinicInScope = (id) => scopedClinics.some((clinic) => clinic.id === id);
+const doctors = [...document.querySelectorAll("#doctor-cards article")].map((entry) => ({
   name: entry.querySelector("h3").textContent,
-  specialty: entry.querySelector(".specialty").textContent,
+  specialty: entry.dataset.specialty,
   clinic: entry.dataset.clinic,
   bio: entry.dataset.bio,
+  rating: entry.querySelector(".profile-rating").textContent,
   image: Number(entry.dataset.image)
 }));
-const care = [
-  ["Primary Care", "cross", "Routine checkups and ongoing care.", "Find primary care", "primary"],
-  ["Urgent Care", "calendar", "Same-day care for non-emergency concerns.", "Explore urgent care", "urgent"],
-  ["Emergency Care", "activity", "Immediate help for a life-threatening emergency.", "About emergency care", "emergency"],
-  ["Virtual Visits", "screen", "Meet with a care team member online.", "Explore virtual visits", "virtual"]
-];
-const articles = [
-  ["Annual checkups", "What to bring and what to discuss.", "Bring your current medication list, questions and any records your care team has requested. Note any changes since your last visit that you would like to discuss."],
-  ["Blood pressure visits", "Prepare questions about your readings.", "If you already keep a record of your readings, bring it to the visit. Ask the care team what your readings mean for you and when they want to see you again."],
-  ["Child wellness visits", "Get ready for a pediatric checkup.", "Bring any records the pediatric team has requested and write down questions about school, sleep or development."],
-  ["Joint pain appointments", "Describe how movement affects your day.", "Before the visit, note when the discomfort started and which activities are harder. Bring any prior reports your care team has asked you to share."],
-  ["Medication lists", "Make a list to share with your care team.", "Write down the medicines and supplements you take, including the dose and how often you take them. Bring the list when you see a new care team."],
-  ["Video visits", "Get your space and device ready.", "Choose a private spot, check your camera and microphone, and keep your questions where you can find them during the visit."]
-];
-const information = {
-  opinion: ["Virtual Second Opinion", "A virtual second opinion offers a separate review by another specialist. Ask your care team about eligibility, costs, and how to share records securely."],
-  virtual: ["Virtual Visits", "Meet by video for eligible follow-ups.", '<button class="btn primary" data-book data-service="Virtual Visits">See visit times</button>'],
-  records: ["Medical Records", "Contact your clinic’s records team for help requesting a copy of your medical record and verifying your identity. This website does not accept records requests."],
-  accessibility: ["Accessibility Statement", "The website includes keyboard navigation, labeled form fields, a skip link and a reduced-motion option for the homepage."],
-  privacy: ["Privacy", "This website does not collect personal or medical information, process payments, or submit appointments."],
-  emergency: ["Emergency Care", "In a life-threatening emergency, call your local emergency number. This website cannot assess symptoms or arrange emergency care."]
-};
+const scopedDoctors = doctors.filter((doctor) => clinicInScope(doctor.clinic));
+const services = new Map([
+  ["primary-care", [appointmentServiceNames.get("primary-care"), "cross", t("Routine visits, preventive care and ongoing support.", "Consultas de rutina, atención preventiva y seguimiento.")]],
+  ["heart-care", [appointmentServiceNames.get("heart-care"), "heart", t("Consultations and follow-up for heart health.", "Consultas y seguimiento para la salud del corazón.")]],
+  ["pediatrics", [appointmentServiceNames.get("pediatrics"), "person", t("Checkups and ongoing care for children and teens.", "Controles y seguimiento para niños y adolescentes.")]],
+  ["orthopedics", [appointmentServiceNames.get("orthopedics"), "activity", t("Appointments for joint and movement concerns.", "Consultas por problemas articulares y de movilidad.")]],
+  ["urgent-care", [appointmentServiceNames.get("urgent-care"), "calendar", t("Same-day visits for non-emergency concerns.", "Consultas el mismo día para problemas que no son emergencias.")]],
+  ["virtual-visits", [appointmentServiceNames.get("virtual-visits"), "screen", t("Video appointments for eligible follow-ups.", "Consultas por videollamada para seguimientos elegibles.")]]
+]);
+const serviceName = (id) => services.get(id)[0];
+const offersService = offersAppointmentService;
+const scopeOffers = (service) => scopedClinics.some((clinic) => offersService(clinic, service));
+const options = (values) => values.map(([value, label]) => new Option(label, value).outerHTML).join("");
+const button = (label, attribute) => '<button type="button" class="text-btn" ' + attribute + '>' + label + '</button>';
+const card = (name, symbol, content, action) =>
+  '<article class="card">' + (symbol ? '<span class="icon" aria-hidden="true">' + icon(symbol) + '</span>' : "") +
+  '<h3>' + name + '</h3><p>' + content + '</p>' + action + '</article>';
 
-const button = (label, attribute) => '<button class="text-btn" ' + attribute + '>' + label + '</button>';
-const card = (name, symbol, content, action, id = "") =>
-  '<article class="card"' + (id ? ' id="' + id + '"' : "") + '>' +
-  (symbol ? '<span class="icon" aria-hidden="true">' + icon(symbol) + '</span>' : "") +
-  '<h3>' + name + '</h3>' + content + action + '</article>';
-const options = (values) => values.map(([value, label]) => '<option value="' + value + '">' + label + '</option>').join("");
-const serviceOptions = services.map(({ name }) => [name, name]);
-const locationOptions = clinics.map(({ id, name }) => [id, name]);
+$("#service-cards").innerHTML = [...services].filter(([id]) => id === "virtual-visits" || scopeOffers(id))
+  .map(([id, [name, symbol, description]]) => card(name, symbol, description, button(
+    id === "virtual-visits" ? t("Explore virtual visits", "Explorar visitas virtuales") : t("About " + name, "Sobre " + name),
+    'data-service-detail="' + id + '"'
+  ))).join("");
 
-$("#care-cards").innerHTML = care.map(([name, symbol, detail, label, action]) => {
-  const filter = action === "primary" ? "Primary Care" : "Urgent Care";
-  const target = ["primary", "urgent"].includes(action) ? 'data-filter="' + filter + '"' : 'data-info="' + action + '"';
-  return card(name, symbol, "<p>" + detail + "</p>", button(label, target));
-}).join("");
+function careRoute(id, label) {
+  return scopeOffers(id) ? button(label, 'data-filter="' + id + '"')
+    : '<a class="text-btn" href="index.html#doctors">' + t("Browse the full provider directory", "Ver el directorio médico completo") + '</a>';
+}
+$("#care-cards").innerHTML = [
+  card(serviceName("primary-care"), "cross", t("Routine checkups and ongoing care.", "Controles de rutina y seguimiento."),
+    careRoute("primary-care", t("Find primary care", "Buscar atención primaria"))),
+  card(serviceName("urgent-care"), "calendar", t("Same-day care for non-emergency concerns.", "Atención el mismo día para problemas que no son emergencias."),
+    careRoute("urgent-care", t("Explore urgent care", "Consultar atención urgente"))),
+  card(t("Emergency Care", "Emergencias"), "activity",
+    t("Immediate help for a life-threatening emergency.", "Ayuda inmediata ante una emergencia que pone en riesgo la vida."),
+    button(t("About emergency care", "Información sobre emergencias"), 'data-info="emergency"')),
+  card(serviceName("virtual-visits"), "screen", t("Meet with a care team member online.", "Habla en línea con un integrante del equipo de atención."),
+    button(t("Explore virtual visits", "Explorar visitas virtuales"), 'data-service-detail="virtual-visits"'))
+].join("");
 
-$("#service-cards").innerHTML = services.map(({ name, icon: symbol, text }) =>
-  card(name, symbol, "<p>" + text + "</p>", button(name === "Virtual Visits" ? "Explore virtual visits" : "About " + name,
-    name === "Virtual Visits" ? 'data-info="virtual"' : 'data-service-detail="' + name + '"'))
-).join("");
+clinicCards.forEach((entry) => {
+  const id = entry.dataset.clinic;
+  if (!clinicInScope(id)) {
+    entry.hidden = true;
+    return;
+  }
+  entry.insertAdjacentHTML("afterbegin", '<span class="icon" aria-hidden="true">' + icon("pin") + '</span>');
+  entry.insertAdjacentHTML("beforeend", button(t("Clinic details and directions", "Detalles y cómo llegar"), 'data-location-detail="' + id + '"'));
+});
 
-$("#location-cards").innerHTML = clinics.map(({ id, name, region, hours, phone, phoneLink }) =>
-  card(name, "pin", '<p>' + region + '<br>' + hours + '</p><p><a href="' + phoneLink + '">' + phone + '</a></p>',
-    button("Clinic details and directions", 'data-location-detail="' + id + '"'), "location-" + id)
-).join("");
-
-$("#specialty").insertAdjacentHTML("beforeend", options(serviceOptions.filter(([name]) => doctors.some((doctor) => doctor.specialty === name))));
-$("#doctor-location").insertAdjacentHTML("beforeend", options(locationOptions));
+const query = $("#doctor-query");
+const specialtyFilter = $("#specialty");
+const clinicFilter = $("#doctor-location");
+specialtyFilter.insertAdjacentHTML("beforeend", options(
+  [...services.keys()].filter(scopeOffers).map((id) => [id, serviceName(id)])
+));
+clinicFilter.insertAdjacentHTML("beforeend", options(scopedClinics.map(({ id, name }) => [id, name])));
+const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{Mark}/gu, "");
+const portrait = (image) => new URL("doctor-" + image + ".webp", $("#hero-video").poster).href;
 
 function renderDoctors() {
-  const query = $("#doctor-query").value.trim().toLowerCase();
-  const specialty = $("#specialty").value;
-  const location = $("#doctor-location").value;
-  const matches = doctors.filter((doctor) =>
-    doctor.name.toLowerCase().includes(query) &&
-    (!specialty || doctor.specialty === specialty) &&
-    (!location || doctor.clinic === location)
+  const search = normalize(query.value.trim());
+  const matches = scopedDoctors.filter((doctor) =>
+    normalize(doctor.name).includes(search) &&
+    (!specialtyFilter.value || doctor.specialty === specialtyFilter.value) &&
+    (!clinicFilter.value || doctor.clinic === clinicFilter.value)
   );
-  $("#result-count").textContent = matches.length
-    ? matches.length + (matches.length === 1 ? " doctor" : " doctors")
-    : "No doctors found. Try another name or clear a filter.";
-  $("#doctor-cards").innerHTML = matches.map(({ name, specialty: field, clinic, image }) =>
-    '<article class="card doctor"><img loading="lazy" src="assets/doctor-' + image + '.webp" alt="" width="440" height="440"><div class="doctor-content"><h3>' + name + '</h3><p>' + field + "<br>" +
-    clinics.find(({ id }) => id === clinic).name + '</p>' +
-    button("View profile", 'data-doctor="' + image + '" aria-label="View profile for ' + name + '"') + '</div></article>'
+  const count = matches.length;
+  $("#result-count").textContent = count
+    ? t(count + (count === 1 ? " doctor" : " doctors"), count + (count === 1 ? " profesional" : " profesionales"))
+    : t("No doctors found. Try another name or clear a filter.", "No se encontraron médicos. Prueba otro nombre o borra un filtro.");
+  $("#doctor-cards").innerHTML = matches.map(({ name, specialty, clinic, image, rating }) =>
+    '<article class="card doctor"><img loading="lazy" src="' + portrait(image) + '" alt="" width="440" height="440">' +
+    '<div class="doctor-content"><h3>' + name + '</h3><p>' + serviceName(specialty) + '<br><a href="#location-' + clinic + '">' +
+    clinics.get(clinic).name + '</a></p><p class="profile-rating">' + rating + '</p>' +
+    button(t("View profile", "Ver perfil"), 'data-doctor="' + image + '" aria-label="' +
+      t("View profile for " + name, "Ver el perfil de " + name) + '"') + '</div></article>'
   ).join("");
 }
+
 $("#filters").addEventListener("input", renderDoctors);
 $("#filters").addEventListener("submit", (event) => event.preventDefault());
 renderDoctors();
 
-const letters = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const guides = [
+  [t("Annual checkups", "Controles anuales"), t("What to bring and what to discuss.", "Qué llevar y qué consultar."),
+    t("Bring your current medication list, questions and any records your care team has requested. Note changes you want to discuss.", "Lleva tu lista actual de medicamentos, tus preguntas y los documentos que te pidió el equipo de atención. Anota los cambios que quieras comentar.")],
+  [t("Blood pressure visits", "Consultas de presión arterial"), t("Prepare questions about your readings.", "Prepara preguntas sobre tus mediciones."),
+    t("If you already keep a record of your readings, bring it to the visit. Ask what the readings mean for you and when to follow up.", "Si ya registras tus mediciones, llévalas a la consulta. Pregunta qué significan para ti y cuándo debes volver.")],
+  [t("Child wellness visits", "Controles pediátricos"), t("Get ready for a pediatric checkup.", "Prepara el control pediátrico."),
+    t("Bring any requested records and write down questions about school, sleep or development.", "Lleva los documentos que te pidieron y anota preguntas sobre la escuela, el sueño o el desarrollo.")],
+  [t("Joint pain appointments", "Consultas por dolor articular"), t("Describe how movement affects your day.", "Describe cómo afecta el movimiento a tu día."),
+    t("Before the visit, note when the discomfort started and which activities are harder.", "Antes de la cita, anota cuándo comenzó la molestia y qué actividades te resultan más difíciles.")],
+  [t("Medication lists", "Listas de medicamentos"), t("Make a list to share with your care team.", "Prepara una lista para tu equipo de atención."),
+    t("Write down the medicines and supplements you take, including the dose and how often you take them.", "Anota los medicamentos y suplementos que tomas, con su dosis y frecuencia.")],
+  [t("Video visits", "Visitas por videollamada"), t("Get your space and device ready.", "Prepara tu espacio y tu dispositivo."),
+    t("Choose a private spot, check your camera and microphone, and keep your questions where you can find them.", "Elige un lugar privado, comprueba tu cámara y micrófono y ten tus preguntas a mano.")]
+];
+const letters = ["all", ...new Set(guides.map(([name]) => name[0]).sort())];
 $("#alphabet").innerHTML = letters.map((letter) =>
-  '<button type="button" data-letter="' + letter + '" aria-pressed="false">' + letter + '</button>'
+  '<button type="button" data-letter="' + letter + '" aria-pressed="false">' + (letter === "all" ? t("All", "Todas") : letter) + '</button>'
 ).join("");
 
 function renderLibrary(letter) {
   document.querySelectorAll("[data-letter]").forEach((control) =>
     control.setAttribute("aria-pressed", String(control.dataset.letter === letter))
   );
-  const results = articles.flatMap(([name, description], index) => letter === "All" || name.startsWith(letter)
-    ? [card(name, null, "<p>" + description + "</p>", button("Read guide", 'data-article="' + index + '" aria-label="Read guide: ' + name + '"'))]
-    : []);
-  $("#library-cards").innerHTML = results.length ? results.join("") : "<p>No guides for this letter.</p>";
+  $("#library-cards").innerHTML = guides.flatMap(([name, description], index) => letter === "all" || name.startsWith(letter)
+    ? [card(name, null, description, button(t("Read guide", "Leer la guía"), 'data-article="' + index + '" aria-label="' +
+      t("Read guide: " + name, "Leer la guía: " + name) + '"'))]
+    : []).join("");
 }
-renderLibrary("All");
+renderLibrary("all");
 
-const dialog = $("#dialog");
-const title = $("#dialog-title");
-const body = $("#dialog-body");
-let dialogTrigger;
-
-function showDialog(heading, content) {
-  title.textContent = heading;
-  title.tabIndex = -1;
-  body.innerHTML = content;
-  if (!dialog.open) {
-    dialogTrigger = document.activeElement;
-    dialog.showModal();
-  }
-  title.focus();
-}
-dialog.addEventListener("close", () => { dialogTrigger?.focus(); });
-
-function book(service, location, doctor) {
-  const scope = doctor ? '<p>Visit with ' + doctor + '.</p>' : "";
-  const availableServices = location
-    ? serviceOptions.filter(([name]) => doctors.some((entry) => entry.clinic === location && entry.specialty === name))
-    : serviceOptions;
-  const visitOptions = options([["", "Choose a visit type"], ...availableServices]);
-  const clinicOptions = options(location
-    ? locationOptions.filter(([id]) => id === location)
-    : [["", "Choose a location"]]);
-  showDialog("Appointments", scope +
-    '<form class="booking" id="booking"><label>Visit type<select name="specialty" required>' + visitOptions +
-    '</select></label><label>Location<select name="location" required>' + clinicOptions +
-    '</select></label><label>Visit time<select name="time" required></select></label><button class="btn primary" type="submit">Confirm visit</button></form>');
-  const form = $("#booking");
-  const specialty = form.elements.specialty;
-  const clinicField = form.elements.location;
-  const time = form.elements.time;
-  const confirm = form.querySelector("[type=submit]");
-  specialty.value = service || "";
-  specialty.disabled = Boolean(doctor);
-  clinicField.disabled = Boolean(location);
-  function updateClinics() {
-    if (location) {
-      updateTimes();
-      return;
-    }
-    const virtual = specialty.value === "Virtual Visits";
-    const available = specialty.value
-      ? clinics.filter(({ id }) => doctors.some((entry) => entry.clinic === id && entry.specialty === specialty.value))
-      : clinics;
-    const previous = clinicField.value;
-    clinicField.innerHTML = virtual
-      ? options([["video", "Online video visit"]])
-      : options([["", "Choose a location"], ...available.map(({ id, name }) => [id, name])]);
-    if (!virtual && available.some(({ id }) => id === previous)) clinicField.value = previous;
-    updateTimes();
-  }
-  function updateTimes() {
-    const visitTimes = clinicField.value && specialty.value
-      ? [["Weekday · 9:00 AM", "Weekday · 9:00 AM"], ["Weekday · 11:30 AM", "Weekday · 11:30 AM"], ["Weekday · 2:15 PM", "Weekday · 2:15 PM"]]
-      : [];
-    time.innerHTML = options([["", "Choose a time"], ...visitTimes]);
-    time.disabled = visitTimes.length === 0;
-    confirm.disabled = true;
-  }
-  specialty.addEventListener("change", updateClinics);
-  clinicField.addEventListener("change", updateTimes);
-  time.addEventListener("change", () => { confirm.disabled = !time.value; });
-  updateClinics();
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!time.value) return;
-    const selectedClinic = clinics.find(({ id }) => id === clinicField.value);
-    showDialog("Visit details", "<p><strong>" + specialty.value + "</strong><br>" +
-      (doctor ? doctor + "<br>" : "") + (selectedClinic?.name || "Online video visit") + "<br>" + time.value +
-      '</p><p>No appointment has been scheduled.</p><form method="dialog"><button class="btn primary">Done</button></form>');
-  });
-}
+const { dialog, showDialog, book } = createAppointmentDialog({ scopedClinics, activeRegion });
 
 const menu = $("#menu-toggle");
 const navigation = $("#navigation");
 const megaMenu = $(".mega-menu");
+
 function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   navigation.classList.toggle("open", open);
@@ -213,10 +170,18 @@ function toggleMenu(open) {
 }
 menu.addEventListener("click", () => toggleMenu(menu.getAttribute("aria-expanded") === "false"));
 navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) toggleMenu(false);
+  const link = event.target.closest("a");
+  if (!link) return;
+  const target = link.getAttribute("href").startsWith("#") ? document.getElementById(link.hash.slice(1)) : null;
+  toggleMenu(false);
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
 });
 document.addEventListener("click", (event) => {
   if (megaMenu.open && !megaMenu.contains(event.target)) megaMenu.open = false;
+  if (menu.getAttribute("aria-expanded") === "true" && !event.target.closest(".main-nav")) toggleMenu(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || dialog.open) return;
@@ -229,22 +194,51 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const regionLinks = document.querySelectorAll("[data-region]");
-regionLinks.forEach((link) => {
+const clinicLinks = [...document.querySelectorAll("[data-region]")];
+function updateCareContact(clinic, name) {
+  for (const selector of ["#header-phone", "#care-phone"]) {
+    const phone = $(selector);
+    phone.href = clinic.phoneLink;
+    phone.textContent = clinic.phone;
+  }
+  $("#care-contact-label").textContent = t(
+    "Care for " + name + " through " + clinic.name + ".",
+    "Atención para " + name + " en " + clinic.name + "."
+  );
+}
+if (activeRegion) {
+  updateCareContact(scopedClinics[0], activeRegion);
+  regionLink.setAttribute("aria-current", "true");
+  for (const section of [$("#regional-directory"), $("#regional-locations")]) {
+    section.hidden = false;
+    section.querySelector("strong").textContent = activeRegion;
+  }
+  $("#regional-hub").href = regionLink.href;
+}
+clinicLinks.forEach((link) => {
+  const clinic = clinics.get(link.dataset.region);
+  link.hidden = !clinicInScope(clinic.id);
   link.addEventListener("click", () => {
-    const clinic = clinics.find(({ id }) => id === link.dataset.region);
-    regionLinks.forEach((entry) => entry.removeAttribute("aria-current"));
+    clinicLinks.forEach((entry) => entry.removeAttribute("aria-current"));
     link.setAttribute("aria-current", "true");
-    for (const selector of ["#header-phone", "#care-phone"]) {
-      const phone = $(selector);
-      phone.href = clinic.phoneLink;
-      phone.textContent = clinic.phone;
-    }
-    $("#care-contact-label").textContent = "Care for " + link.textContent + " through " + clinic.name + ".";
-    $("#doctor-location").value = clinic.id;
+    updateCareContact(clinic, link.textContent);
+    clinicFilter.value = clinic.id;
     renderDoctors();
   });
 });
+
+const info = {
+  privacy: [
+    t("Privacy", "Privacidad"),
+    t("The demo does not collect personal or medical information, process payments, submit appointments, or use analytics scripts.",
+      "La demostración no recopila información personal o médica, no procesa pagos, no reserva citas y no utiliza scripts de analítica.")
+  ],
+  emergency: [
+    t("Emergency Care", "Emergencias"),
+    t("In a life-threatening emergency, call your local emergency number. This website cannot assess symptoms or arrange emergency care.",
+      "En una emergencia que pone en riesgo la vida, llama al número local de emergencias. Este sitio no puede evaluar síntomas ni coordinar atención de emergencia.")
+  ]
+};
 
 document.addEventListener("click", (event) => {
   const control = event.target.closest("button");
@@ -253,41 +247,45 @@ document.addEventListener("click", (event) => {
   if ("book" in data) {
     book(data.service, data.clinic, data.doctorName);
   } else if (data.info) {
-    const [heading, copy, action = ""] = information[data.info];
-    showDialog(heading, "<p>" + copy + "</p>" + action);
+    const [heading, copy] = info[data.info];
+    showDialog(heading, "<p>" + copy + "</p>");
   } else if (data.filter) {
-    $("#doctor-query").value = "";
-    $("#specialty").value = data.filter;
-    $("#doctor-location").value = "";
+    query.value = "";
+    specialtyFilter.value = data.filter;
+    clinicFilter.value = "";
     renderDoctors();
-    window.location.hash = "doctors";
-    $("#doctor-query").focus({ preventScroll: true });
+    location.hash = "doctors";
+    query.focus({ preventScroll: true });
   } else if (data.doctor) {
-    const doctor = doctors.find(({ image }) => image === Number(data.doctor));
-    const clinic = clinics.find(({ id }) => id === doctor.clinic);
-    showDialog(doctor.name, "<p><strong>" + doctor.specialty + "</strong><br>" + clinic.name +
-      "</p><p>" + doctor.bio + "</p>" +
+    const doctor = scopedDoctors.find(({ image }) => image === Number(data.doctor));
+    const clinic = clinics.get(doctor.clinic);
+    showDialog(doctor.name,
+      '<img class="profile-photo" src="' + portrait(doctor.image) + '" alt="" width="440" height="440">' +
+      "<p><strong>" + serviceName(doctor.specialty) + "</strong><br>" + clinic.name +
+      "</p><p>" + doctor.bio + '</p><p class="profile-rating">' + doctor.rating + '</p>' +
       '<button class="btn primary" data-book data-service="' + doctor.specialty +
-      '" data-clinic="' + clinic.id + '" data-doctor-name="' + doctor.name + '">Book a Visit</button>');
+      '" data-clinic="' + clinic.id + '" data-doctor-name="' + doctor.name + '">' + t("Book a Visit", "Pedir una cita") + '</button>');
   } else if (data.serviceDetail) {
-    const service = services.find(({ name }) => name === data.serviceDetail);
-    const locations = clinics.filter(({ id }) => doctors.some((doctor) => doctor.clinic === id && doctor.specialty === service.name));
-    const page = service.name.toLowerCase().replaceAll(" ", "-") + ".html";
-    showDialog(service.name, "<p>" + service.text + "</p><h3>Available at</h3><ul>" +
-      locations.map(({ name }) => "<li>" + name + "</li>").join("") +
-      '</ul><p><a href="resources/' + page + '">Read about ' + service.name +
-      '</a></p><button class="btn primary" data-book data-service="' + service.name + '">See visit times</button>');
+    const id = data.serviceDetail;
+    const [name, , description] = services.get(id);
+    const available = scopedClinics.filter((clinic) => offersService(clinic, id));
+    const locations = available.length ? "<h3>" + t("Available at", "Disponible en") + "</h3><ul>" +
+      available.map(({ name: clinicName }) => "<li>" + clinicName + "</li>").join("") + "</ul>" : "";
+    showDialog(name, "<p>" + description + "</p>" + locations +
+      '<p><a href="resources/' + id + '.html">' + t("Read about this service", "Más información sobre este servicio") +
+      '</a></p><button class="btn primary" data-book data-service="' + id + '">' + t("See visit times", "Consultar horarios") + '</button>');
   } else if (data.locationDetail) {
-    const clinic = clinics.find(({ id }) => id === data.locationDetail);
-    const specialties = [...new Set(doctors.filter(({ clinic: id }) => id === clinic.id).map(({ specialty }) => specialty))];
-    showDialog(clinic.name, "<h3>Directions and access</h3><p>" + clinic.address + "<br>" + clinic.region + "</p><p>" +
-      clinic.access + "</p><h3>Hours</h3><p>" + clinic.hours + "</p><h3>Services</h3><ul>" +
-      specialties.map((name) => "<li>" + name + "</li>").join("") +
-      '</ul><button class="btn primary" data-book data-clinic="' + clinic.id + '">Book at this clinic</button>');
+    const clinic = clinics.get(data.locationDetail);
+    const specialties = [...services.keys()].filter((id) => offersService(clinic, id));
+    showDialog(clinic.name, "<h3>" + t("Directions and access", "Cómo llegar y acceder") + "</h3><p>" +
+      clinic.address + "<br>" + clinic.region + "</p><p>" + clinic.access + "</p><h3>" + t("Hours", "Horario") +
+      "</h3><p>" + clinic.hours + '</p><p><a href="' + clinic.phoneLink + '">' + clinic.phone + '</a></p><h3>' +
+      t("Services", "Servicios") + "</h3><ul>" + specialties.map((id) => "<li>" + serviceName(id) + "</li>").join("") +
+      '</ul><button class="btn primary" data-book data-clinic="' + clinic.id + '">' + t("Book at this clinic", "Pedir cita en esta clínica") + '</button>');
   } else if (data.letter) {
     renderLibrary(data.letter);
   } else if (data.article !== undefined) {
-    const [heading, , copy] = articles[Number(data.article)];
+    const [heading, , copy] = guides[Number(data.article)];
     showDialog(heading, "<p>" + copy + "</p>");
   }
 });
@@ -296,12 +294,23 @@ const video = $("#hero-video");
 const motion = $("#motion");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function syncMotion() {
-  motion.setAttribute("aria-label", video.paused ? "Play background video" : "Pause background video");
+  const label = video.paused ? t("Play background video", "Reproducir el video de fondo")
+    : t("Pause background video", "Pausar el video de fondo");
+  motion.setAttribute("aria-label", label);
   motion.firstElementChild.textContent = video.paused ? "▶" : "❚❚";
 }
+function useStaticHero() {
+  video.hidden = true;
+  motion.hidden = true;
+}
 async function playHero() {
-  if (!video.getAttribute("src")) video.src = "assets/clinic.mp4";
-  try { await video.play(); } catch { syncMotion(); }
+  if (!video.getAttribute("src")) video.src = video.dataset.video;
+  try {
+    await video.play();
+  } catch (error) {
+    if (error.name === "NotSupportedError") useStaticHero();
+    else syncMotion();
+  }
 }
 motion.hidden = false;
 motion.addEventListener("click", () => {
@@ -310,11 +319,38 @@ motion.addEventListener("click", () => {
 });
 video.addEventListener("play", syncMotion);
 video.addEventListener("pause", syncMotion);
-video.addEventListener("error", () => { motion.hidden = true; });
+video.addEventListener("error", useStaticHero);
 reducedMotion.addEventListener("change", (event) => { if (event.matches) video.pause(); });
 if (!reducedMotion.matches) playHero();
-document.documentElement.classList.add("is-enhanced");
-if (window.location.hash === "#appointments") {
-  $("#appointments").focus({ preventScroll: true });
-  book();
+
+const legacySpanishAnchors = new Map([
+  ["#contenido", "#main"], ["#inicio", "#top"], ["#equipo", "#doctors"], ["#clinicas", "#locations"],
+  ["#atencion", "#care"], ["#citas", "#appointments"], ["#pacientes", "#patients"], ["#acceso", "#patients"],
+  ["#harbor", "#location-harbor"], ["#oakridge", "#location-ridge"], ["#westmere", "#location-west"]
+]);
+const languageLinks = [...document.querySelectorAll(".home-language")];
+function syncPageContext() {
+  const anchor = isSpanish ? legacySpanishAnchors.get(location.hash) ?? location.hash : location.hash;
+  const clinicId = anchor.startsWith("#location-") ? anchor.slice("#location-".length) : "";
+  const visibleAnchor = clinicId && !clinicInScope(clinicId) ? "#locations" : anchor;
+  if (location.hash !== visibleAnchor) {
+    history.replaceState(null, "", visibleAnchor);
+    document.getElementById(visibleAnchor.slice(1))?.scrollIntoView();
+  }
+  languageLinks.forEach((link) => {
+    const url = new URL(link.href);
+    if (activeRegion) url.searchParams.set("region", regionKey);
+    const service = params.get("service");
+    if (services.has(service)) url.searchParams.set("service", service);
+    url.hash = visibleAnchor;
+    link.href = url.href;
+  });
+  if (visibleAnchor === "#appointments" && !dialog.open) {
+    $("#appointments").focus({ preventScroll: true });
+    book(params.get("service"));
+  }
 }
+
+document.documentElement.classList.add("is-enhanced");
+syncPageContext();
+window.addEventListener("hashchange", syncPageContext);
