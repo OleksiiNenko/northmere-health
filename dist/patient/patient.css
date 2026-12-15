@@ -13,7 +13,15 @@
 .patient-panel summary{cursor:pointer;font-weight:750;min-height:44px;padding-block:.6rem;color:var(--teal)}
 .patient-panel summary:focus-visible{outline:3px solid #b5622a;outline-offset:4px}
 .patient-dashboard,.patient-cards{margin-top:1rem}
+.section + .patient-care{padding-top:0}
 .patient-fields{display:grid;gap:.75rem}
+.patient-fields select{max-width:100%;width:100%}
+.patient-action,.patient-payment{margin-top:1rem}
+.patient-action{gap:0}
+.patient-action button{justify-self:start;margin-top:.75rem}
+.patient-panel .patient-result{margin-top:.75rem;font-weight:700;color:var(--teal)}
+.patient-panel .patient-result:empty{margin:0}
+.patient-payment .btn[aria-disabled="true"]{background:var(--line);color:var(--ink);cursor:default}
 .patient-total,.patient-amounts>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1rem}
 .patient-amounts{margin:0 0 1rem}
 .patient-amounts>div{padding-block:.6rem;border-bottom:1px solid var(--line)}
@@ -22,4 +30,4 @@
 .patient-total output{font-size:1.45rem;font-weight:750;color:var(--teal)}
 .patient-links{padding-left:1.25rem}
 .patient-links li+li{margin-top:.45rem}
-h2,h3,section[id]{scroll-margin-top:1rem}
+h2,h3,section[id],article[id]{scroll-margin-top:1rem}

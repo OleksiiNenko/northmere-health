@@ -82,7 +82,7 @@
 }
 
 .hub-header a:not(.brand),
-.hub-footer a:not(.brand) {
+.hub-footer :is(a:not(.brand), [data-region-book]) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -153,7 +153,7 @@ img.hub-hero-media {
   gap: .55rem .75rem;
 }
 
-.hub-actions a {
+.hub-actions :is(a, button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -167,30 +167,30 @@ img.hub-hero-media {
   text-decoration: none;
 }
 
-.hub-actions a:hover {
+.hub-actions :is(a, button):hover {
   background: var(--hub-mist);
 }
 
-.hub-actions a.primary {
+.hub-actions .primary {
   color: #fff;
   background: var(--hub-accent);
   border-color: var(--hub-accent);
 }
 
-.hub-actions a.primary:hover {
+.hub-actions .primary:hover {
   background: var(--ink);
   border-color: var(--ink);
 }
 
-.hub-florida .hub-hero .hub-actions a.primary,
-.hub-ohio .hub-hero .hub-actions a.primary {
+.hub-florida .hub-hero .hub-actions .primary,
+.hub-ohio .hub-hero .hub-actions .primary {
   color: #123b35;
   background: #d2efe7;
   border-color: #d2efe7;
 }
 
-.hub-florida .hub-hero .hub-actions a.primary:hover,
-.hub-ohio .hub-hero .hub-actions a.primary:hover {
+.hub-florida .hub-hero .hub-actions .primary:hover,
+.hub-ohio .hub-hero .hub-actions .primary:hover {
   background: #b7e3d5;
   border-color: #b7e3d5;
 }
@@ -201,6 +201,15 @@ img.hub-hero-media {
 
 .hub-section[id] {
   scroll-margin-top: 1rem;
+}
+
+.hub-cards [id] {
+  scroll-margin-top: 1rem;
+}
+
+.region-hub :target:not(#main):not(#top) {
+  outline: 2px solid var(--hub-accent);
+  outline-offset: 4px;
 }
 
 .hub-section-heading {
@@ -225,7 +234,8 @@ img.hub-hero-media {
 
 .hub-cards a,
 .hub-section .card a,
-.hub-section > p a {
+.hub-section > p a,
+.hub-section [data-region-book] {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -238,8 +248,33 @@ img.hub-hero-media {
   border-color: var(--hub-border);
 }
 
-.hub-cards .card > a:last-child {
+.hub-cards .hub-provider {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: .9rem;
+}
+
+.hub-provider img {
+  width: 100%;
+  height: auto;
+  border-radius: .65rem;
+}
+
+.hub-provider p a {
+  display: inline;
+}
+
+.hub-cards .card > :is(a, [data-region-book]):last-child {
   margin-top: auto;
+}
+
+:is(.hub-section, .hub-footer) [data-region-book] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  text-decoration: underline;
 }
 
 .hub-band {
@@ -250,7 +285,7 @@ img.hub-hero-media {
   grid-column: 1 / -1;
 }
 
-.hub-action-band a {
+.hub-action-band :is(a, button) {
   flex: 1 1 12rem;
 }
 
@@ -357,7 +392,7 @@ ol.hub-cards > li::before {
     font-size: .875rem;
   }
 
-  .hub-actions a {
+  .hub-actions :is(a, button) {
     flex: 1 1 8rem;
   }
 

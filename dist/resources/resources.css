@@ -66,8 +66,62 @@
   border-radius: 7px;
   font-weight: 750;
 }
+.resources-letters a:hover {
+  background: var(--mint);
+}
 .resources-section .card {
   height: 100%;
+}
+.resources-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.resources-letter-group {
+  scroll-margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem 1.25rem;
+}
+.resources-letter-group h3 {
+  color: var(--deep);
+  margin-bottom: .2rem;
+}
+.resources-letter-group:target {
+  border-color: var(--teal);
+}
+.resources-letter-group:focus-visible {
+  outline: 3px solid #b5622a;
+  outline-offset: 3px;
+}
+.resources-catalog-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.resources-catalog-list .card {
+  height: auto;
+  padding: .7rem 0 0;
+  margin-top: .7rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.resources-catalog-list h4 {
+  font-size: 1.1rem;
+  margin: 0 0 .2rem;
+}
+.resources-catalog-list p {
+  margin: 0;
+}
+.resources-directory {
+  margin: 1.2rem 0 0;
+}
+.resources-updated {
+  color: var(--muted);
+  font-size: .875rem;
 }
 .resources-prose h2:not(:first-child) {
   margin-top: 2rem;
