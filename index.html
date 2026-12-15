@@ -6,7 +6,9 @@
 <meta name="description" content="Explore Northmere Health providers, clinic locations, and visit options.">
 <title>Northmere Health | Care close to home</title>
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="es" href="es/index.html">
+<script src="appointments.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -15,18 +17,18 @@
   <div class="utility"><div class="wrap utility-inner">
     <nav aria-label="Regions, open in new tabs">
       <span class="region-label">Regions</span>
-      <a href="regions/abu-dhabi.html" target="_blank" rel="noopener">Abu Dhabi</a>
-      <a href="regions/canada.html" target="_blank" rel="noopener">Canada</a>
-      <a href="regions/florida.html" target="_blank" rel="noopener">Florida</a>
-      <a href="regions/london.html" target="_blank" rel="noopener">London</a>
-      <a href="regions/nevada.html" target="_blank" rel="noopener">Nevada</a>
-      <a href="regions/ohio.html" target="_blank" rel="noopener">Ohio</a>
+      <a href="regions/abu-dhabi.html" data-booking-region="abu-dhabi" target="_blank" rel="noopener">Abu Dhabi</a>
+      <a href="regions/canada.html" data-booking-region="canada" target="_blank" rel="noopener">Canada</a>
+      <a href="regions/florida.html" data-booking-region="florida" target="_blank" rel="noopener">Florida</a>
+      <a href="regions/london.html" data-booking-region="london" target="_blank" rel="noopener">London</a>
+      <a href="regions/nevada.html" data-booking-region="nevada" target="_blank" rel="noopener">Nevada</a>
+      <a href="regions/ohio.html" data-booking-region="ohio" target="_blank" rel="noopener">Ohio</a>
     </nav>
     <nav aria-label="Patient links">
       <a id="header-phone" href="tel:+12025550146">(202) 555-0146</a>
-      <a href="patient/index.html#portal">MyChart</a>
+      <a href="patient/index.html#portal">Patient Portal</a>
       <a href="patient/index.html#donate">Donate Now</a>
-      <a href="es/index.html" lang="es" hreflang="es">Español</a>
+      <a href="es/index.html" class="home-language" lang="es" hreflang="es">Español</a>
     </nav>
   </div></div>
   <div class="wrap main-nav">
@@ -40,7 +42,7 @@
         <div class="mega-panel">
           <div><h2>Care options</h2><a href="#care" class="requires-js">Where to get care</a><a href="resources/index.html#services">Browse services</a><a href="resources/virtual-visits.html">Virtual Visits</a></div>
           <div><h2>Patient resources</h2><a href="patient/index.html#tools">Health tools</a><a href="patient/index.html#pricing">Estimate costs</a><a href="patient/index.html#insurance">Insurance</a></div>
-          <div><h2>Health Library</h2><a href="resources/index.html#conditions">Conditions A–Z</a><a href="resources/index.html#medicines">Medicines A–Z</a><a href="resources/editorial.html">Editorial policy</a></div>
+          <div><h2>Health Library</h2><a href="resources/index.html#conditions">Conditions A–Z</a><a href="resources/index.html#medicines">Medicines A–Z</a><a href="resources/editorial.html">Editorial policy</a><a href="search.html">Search Northmere</a></div>
         </div>
       </details>
       <a href="#patients">Patients and Visitors</a>
@@ -49,9 +51,9 @@
     <button class="btn primary nav-book" id="appointments" data-book>Appointments</button>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="hero" id="top" aria-labelledby="hero-heading">
-    <video id="hero-video" muted loop playsinline preload="none" poster="assets/clinic.webp" aria-hidden="true"></video>
+    <video id="hero-video" muted loop playsinline preload="none" poster="assets/clinic.webp" data-video="assets/clinic.mp4" aria-hidden="true"></video>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
       <p class="eyebrow">NORTHMERE HEALTH</p>
@@ -81,6 +83,7 @@
 
   <section class="wrap section" id="doctors">
     <div class="section-head"><div><p class="eyebrow">OUR CARE TEAM</p><h2>Find a Provider</h2></div><p class="requires-js">Search the directory by name, specialty or location.</p></div>
+    <p id="regional-directory" hidden>Regional directory for <strong></strong>. <a href="index.html#doctors">See the full directory</a></p>
     <form id="filters" class="filters requires-js" role="search" aria-label="Doctor directory">
       <label>Doctor name<input type="search" id="doctor-query" placeholder="Search by name"></label>
       <label>Specialty<select id="specialty"><option value="">All specialties</option></select></label>
@@ -88,29 +91,30 @@
     </form>
     <p class="result-count requires-js" id="result-count" role="status"></p>
     <div class="grid three" id="doctor-cards">
-      <article class="card" data-clinic="harbor" data-image="1" data-bio="Mira helps adults plan routine visits, review their health goals and coordinate follow-up with specialists.">
-        <h3>Dr. Mira Avelen</h3><p><span class="specialty">Primary Care</span><br><a href="#location-harbor">Harbor Clinic</a></p>
+      <article class="card" data-clinic="harbor" data-specialty="primary-care" data-image="1" data-bio="Mira helps adults plan routine visits, review their health goals and coordinate follow-up with specialists.">
+        <h3>Dr. Mira Avelen</h3><p><span class="specialty">Primary Care</span><br><a href="#location-harbor">Harbor Clinic</a></p><p class="profile-rating">Sample rating: 4.8 out of 5</p>
       </article>
-      <article class="card" data-clinic="ridge" data-image="2" data-bio="Ellis works with patients to prepare for heart health evaluations and understand the next steps in their care.">
-        <h3>Dr. Ellis Marlowe</h3><p><span class="specialty">Heart Care</span><br><a href="#location-ridge">Oakridge Health Center</a></p>
+      <article class="card" data-clinic="ridge" data-specialty="heart-care" data-image="2" data-bio="Ellis works with patients to prepare for heart health evaluations and understand the next steps in their care.">
+        <h3>Dr. Ellis Marlowe</h3><p><span class="specialty">Heart Care</span><br><a href="#location-ridge">Oakridge Health Center</a></p><p class="profile-rating">Sample rating: 4.7 out of 5</p>
       </article>
-      <article class="card" data-clinic="west" data-image="3" data-bio="Hana partners with families on routine checkups and helps them prepare questions about their child’s development.">
-        <h3>Dr. Hana Bellin</h3><p><span class="specialty">Pediatrics</span><br><a href="#location-west">Westmere Clinic</a></p>
+      <article class="card" data-clinic="west" data-specialty="pediatrics" data-image="3" data-bio="Hana partners with families on routine checkups and helps them prepare questions about their child’s development.">
+        <h3>Dr. Hana Bellin</h3><p><span class="specialty">Pediatrics</span><br><a href="#location-west">Westmere Clinic</a></p><p class="profile-rating">Sample rating: 4.9 out of 5</p>
       </article>
-      <article class="card" data-clinic="harbor" data-image="4" data-bio="Rami sees patients with joint and movement concerns and coordinates follow-up visits with their care teams.">
-        <h3>Dr. Rami Selwyn</h3><p><span class="specialty">Orthopedics</span><br><a href="#location-harbor">Harbor Clinic</a></p>
+      <article class="card" data-clinic="harbor" data-specialty="orthopedics" data-image="4" data-bio="Rami sees patients with joint and movement concerns and coordinates follow-up visits with their care teams.">
+        <h3>Dr. Rami Selwyn</h3><p><span class="specialty">Orthopedics</span><br><a href="#location-harbor">Harbor Clinic</a></p><p class="profile-rating">Sample rating: 4.8 out of 5</p>
       </article>
-      <article class="card" data-clinic="ridge" data-image="5" data-bio="Elena provides same-day evaluations for non-emergency concerns and helps patients plan follow-up care.">
-        <h3>Dr. Elena Valez</h3><p><span class="specialty">Urgent Care</span><br><a href="#location-ridge">Oakridge Health Center</a></p>
+      <article class="card" data-clinic="ridge" data-specialty="urgent-care" data-image="5" data-bio="Elena provides same-day evaluations for non-emergency concerns and helps patients plan follow-up care.">
+        <h3>Dr. Elena Valez</h3><p><span class="specialty">Urgent Care</span><br><a href="#location-ridge">Oakridge Health Center</a></p><p class="profile-rating">Sample rating: 4.7 out of 5</p>
       </article>
-      <article class="card" data-clinic="west" data-image="6" data-bio="Rowan focuses on preventive visits and helps patients prepare for ongoing care close to home.">
-        <h3>Dr. Rowan Ellery</h3><p><span class="specialty">Primary Care</span><br><a href="#location-west">Westmere Clinic</a></p>
+      <article class="card" data-clinic="west" data-specialty="primary-care" data-image="6" data-bio="Rowan focuses on preventive visits and helps patients prepare for ongoing care close to home.">
+        <h3>Dr. Rowan Ellery</h3><p><span class="specialty">Primary Care</span><br><a href="#location-west">Westmere Clinic</a></p><p class="profile-rating">Sample rating: 4.9 out of 5</p>
       </article>
     </div>
   </section>
 
   <section class="band locations" id="locations"><div class="wrap section">
     <div class="section-head"><div><p class="eyebrow">OUR LOCATIONS</p><h2>Locations and Directions</h2></div><p>Find the address and entrance information for each clinic.</p></div>
+    <p id="regional-locations" hidden>Clinics for <strong></strong>. <a id="regional-hub" href="regions.html">Regional services and coverage</a> · <a href="index.html#locations">See all clinics</a></p>
     <nav class="resource-links clinic-regions" aria-label="Northmere clinic areas">
       <a href="#location-harbor" data-region="harbor">Harbor District</a>
       <a href="#location-ridge" data-region="ridge">Oakridge</a>
@@ -141,29 +145,28 @@
   <section class="wrap section" id="patients">
     <div class="section-head"><div><p class="eyebrow">PATIENTS &amp; VISITORS</p><h2>Plan and manage your care</h2></div></div>
     <div class="grid two">
-      <article class="support"><span class="icon" aria-hidden="true" data-icon="calendar"></span><h3>Get Care</h3><button data-book>Schedule an appointment</button><button data-info="opinion">Get a virtual second opinion</button></article>
-      <article class="support"><span class="icon" aria-hidden="true" data-icon="heart"></span><h3>Need Help?</h3><a href="patient/index.html#billing">Pay your bill</a><a href="patient/index.html#portal">Access MyChart</a><button data-info="records">Request your medical records</button></article>
+      <article class="support"><span class="icon" aria-hidden="true" data-icon="calendar"></span><h3>Get Care</h3><button data-book>Schedule an appointment</button><a href="patient/index.html#second-opinion">Get a virtual second opinion</a></article>
+      <article class="support"><span class="icon" aria-hidden="true" data-icon="heart"></span><h3>Need Help?</h3><a href="patient/index.html#billing">Pay your bill</a><a href="patient/index.html#portal">Patient Portal</a><a href="patient/index.html#records">Request your medical records</a></article>
     </div>
   </section>
 
-  <section class="band requires-js" id="library"><div class="wrap section">
+  <section class="band" id="library"><div class="wrap section">
     <div class="section-head"><div><p class="eyebrow">HEALTH LIBRARY</p><h2>Browse health topics A–Z</h2></div><p>Guides for preparing for a visit and talking with your care team.</p></div>
-    <p class="resource-links"><a href="resources/index.html#conditions">Conditions A–Z</a> <a href="resources/index.html#medicines">Medicines A–Z</a> <a href="resources/editorial.html">Editorial policy</a></p>
-    <div id="alphabet" class="alphabet" role="group" aria-label="Filter by letter"></div>
-    <div class="grid three" id="library-cards" aria-live="polite"></div>
+    <p class="resource-links"><a href="resources/index.html#conditions">Conditions A–Z</a> <a href="resources/index.html#medicines">Medicines A–Z</a> <a href="resources/editorial.html">Editorial policy</a> <a href="search.html">Search Northmere</a></p>
+    <div id="alphabet" class="alphabet requires-js" role="group" aria-label="Filter visit guides by letter"></div>
+    <div class="grid three requires-js" id="library-cards" aria-live="polite"></div>
   </div></section>
 </main>
 <footer><div class="wrap">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Northmere <small>HEALTH</small></span></a>
   <div class="footer-grid">
-    <div><h2>Get Care</h2><button data-book>Book a Visit</button><a href="#doctors">Find a Doctor</a><button data-info="virtual">Virtual Visits</button></div>
-    <div><h2>Patients &amp; Visitors</h2><a href="patient/index.html#portal">Patient Portal</a><button data-info="records">Medical Records</button><a href="resources/index.html">Health Library</a></div>
+    <div><h2>Get Care</h2><button data-book>Book a Visit</button><a href="#doctors">Find a Doctor</a><a href="resources/virtual-visits.html">Virtual Visits</a></div>
+    <div><h2>Patients &amp; Visitors</h2><a href="patient/index.html#portal">Patient Portal</a><a href="patient/index.html#records">Medical Records</a><a href="resources/index.html">Health Library</a></div>
     <div><h2>Billing &amp; Insurance</h2><a href="patient/index.html#pricing">Price Transparency</a><a href="patient/index.html#assistance">Financial Assistance</a><a href="patient/index.html#insurance">Insurance</a><a href="patient/index.html#rights">Billing Rights</a></div>
     <div><h2>Northmere Health</h2><a href="#locations">Our Locations</a><a href="regions.html">Regions</a><a href="resources/index.html#services">Our Services</a><a href="patient/index.html#donate">Donate</a></div>
-    <div><h2>Site Information</h2><button data-info="accessibility">Accessibility Statement</button><a href="patient/index.html#nondiscrimination">Nondiscrimination Notice</a><button data-info="privacy">Privacy</button><a href="es/index.html" lang="es" hreflang="es">Español</a></div>
+    <div><h2>Site Information</h2><a href="accessibility.html">Accessibility Statement</a><a href="patient/index.html#nondiscrimination">Nondiscrimination Notice</a><a href="search.html">Search Northmere</a><button data-info="privacy">Privacy</button><a href="es/index.html" class="home-language" lang="es" hreflang="es">Español</a></div>
   </div>
   <p class="footer-note">Website by Sigmetix.</p>
 </div></footer>
-<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><form method="dialog" class="close-form"><button class="close" aria-label="Close dialog">×</button></form><h2 id="dialog-title"></h2><div id="dialog-body"></div></div></dialog>
 </body>
 </html>

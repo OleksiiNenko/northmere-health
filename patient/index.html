@@ -5,32 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find visit information, billing resources, and cost estimates.">
   <title>Patient Resources | Northmere Health</title>
+  <link rel="alternate" hreflang="es" href="../es/patient/index.html">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="patient.css">
   <script src="patient.js" defer></script>
+  <script src="region-context.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header class="patient-header">
     <div class="wrap patient-header-inner">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../index.html" data-region-target="">
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>Northmere <small>HEALTH</small></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="../index.html#doctors">Find a doctor</a>
-        <a href="../index.html#locations">Locations</a>
-        <a href="../es/index.html" lang="es" hreflang="es">Español</a>
+        <a href="../index.html#doctors" data-region-target="#providers">Find a doctor</a>
+        <a href="../index.html#locations" data-region-target="#clinics">Locations</a>
+        <a href="../es/patient/index.html" lang="es" hreflang="es" data-region-locale>Español</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div class="patient-intro">
       <div class="wrap">
         <h1>Patient resources</h1>
-        <p>Find visit information, view cost estimates, and browse patient resources.</p>
+        <p hidden data-region-return><a href="../regions.html" data-region-target="">Back to <span></span></a></p>
+        <p>Explore sample visit details, cost estimates, and billing. The demo requires no account and accepts no personal, medical, or payment information.</p>
         <nav class="patient-jump" aria-label="On this page">
           <a href="#portal">Portal</a>
+          <a href="#records">Medical records</a>
           <a href="#pricing">Cost estimate</a>
           <a href="#billing">Billing</a>
           <a href="#insurance">Insurance</a>
@@ -42,15 +46,68 @@
     <section class="wrap section" id="portal">
       <div class="section-head"><h2>Patient portal</h2></div>
       <div class="patient-panel">
-        <p>Open the dashboard to view visit information, an after-visit summary, and reminders. No sign-in is required.</p>
+        <p>Preview a patient dashboard with a sample visit, after-visit summary and reminders.</p>
         <details>
-          <summary>Open dashboard</summary>
+          <summary>Open demo dashboard</summary>
           <div class="grid three patient-dashboard">
-            <article class="card"><h3>Visit</h3><p>Primary care at Harbor Clinic</p><p>Time: Weekday, 9:00 AM</p></article>
-            <article class="card"><h3>After-visit summary</h3><p>Check the visit summary for follow-up information.</p></article>
-            <article class="card"><h3>Messages</h3><p>Check your visit details before you leave.</p></article>
+            <article class="card">
+              <h3>Visit</h3>
+              <p>Primary care at Harbor Clinic<br>Weekday, 9:00 AM</p>
+              <a href="../index.html#location-harbor" data-region-target="#clinics" data-region-label="Find regional clinic directions">Check arrival details</a>
+            </article>
+            <article class="card">
+              <h3>After-visit summary</h3>
+              <details>
+                <summary>Read sample summary</summary>
+                <p>Visit type: Primary care. Visit status: Completed. Follow-up: Call the clinic to discuss scheduling.</p>
+              </details>
+            </article>
+            <article class="card">
+              <h3>Messages</h3>
+              <details>
+                <summary>Read sample reminder</summary>
+                <p>Your upcoming visit is at Harbor Clinic. Check the entrance and arrival information before you leave.</p>
+              </details>
+            </article>
           </div>
         </details>
+      </div>
+    </section>
+    <section class="wrap section patient-care" aria-labelledby="follow-up">
+      <div class="section-head"><h2 id="follow-up">Follow-up and records</h2></div>
+      <div class="grid two">
+        <article class="patient-panel" id="records">
+          <h3>Request medical records</h3>
+          <p>Preview a records request with a sample document. For a real copy, contact the records office through your clinic’s official channel.</p>
+          <details>
+            <summary>View the request checklist</summary>
+            <ol class="patient-links">
+              <li>Ask the clinic how to request a copy securely and verify your identity.</li>
+              <li>Identify the document and visit date you need.</li>
+              <li>Confirm the available delivery options and turnaround time.</li>
+            </ol>
+          </details>
+          <div class="patient-fields patient-action" data-preview hidden>
+            <label>Sample document
+              <select id="records-document">
+                <option>After-visit summary</option>
+                <option>Visit history</option>
+              </select>
+            </label>
+            <button class="btn primary" type="button" data-sample="records-document" aria-controls="records-result">Preview request</button>
+            <p class="patient-result" id="records-result" role="status" data-message="Sample request: {item}. No request was sent."></p>
+          </div>
+        </article>
+        <article class="patient-panel" id="second-opinion">
+          <h3>Virtual second opinion</h3>
+          <p>Explore how a separate review with another specialist could work.</p>
+          <ol class="patient-links">
+            <li>Ask the clinic which specialists offer second opinions and which visits can be virtual.</li>
+            <li>Check whether you need a referral and ask for an estimate.</li>
+            <li>Ask how to share prior records securely before your visit.</li>
+          </ol>
+          <a href="../index.html?service=virtual-visits#appointments" data-region-target="?service=virtual-visits#appointments">Preview a virtual visit time</a>
+        </article>
       </div>
     </section>
     <div class="band">
@@ -59,12 +116,16 @@
           <div class="section-head"><h2>Price transparency</h2></div>
           <div class="grid two patient-pricing">
             <div class="patient-panel">
-              <h3>Estimated self-pay rates</h3>
+              <h3>Sample self-pay rates</h3>
               <dl class="patient-amounts">
                 <div><dt>Primary care consultation</dt><dd>$120</dd></div>
+                <div><dt>Heart care consultation</dt><dd>$190</dd></div>
+                <div><dt>Pediatrics visit</dt><dd>$110</dd></div>
+                <div><dt>Orthopedics consultation</dt><dd>$175</dd></div>
+                <div><dt>Urgent care visit</dt><dd>$150</dd></div>
                 <div><dt>Virtual follow-up</dt><dd>$75</dd></div>
               </dl>
-              <p>Amounts are in US dollars and exclude insurance adjustments and services outside the selected visit. The estimator does not provide a quote.</p>
+              <p>Illustrative amounts in US dollars. They cover the sample visit and exclude insurance adjustments, tests, and other services.</p>
             </div>
             <div class="patient-panel" id="calculator" hidden>
               <h3>Estimate visit costs</h3>
@@ -72,6 +133,10 @@
                 <label>Visit type
                   <select id="estimate-service">
                     <option value="120">Primary care consultation</option>
+                    <option value="190">Heart care consultation</option>
+                    <option value="110">Pediatrics visit</option>
+                    <option value="175">Orthopedics consultation</option>
+                    <option value="150">Urgent care visit</option>
                     <option value="75">Virtual follow-up</option>
                   </select>
                 </label>
@@ -89,30 +154,50 @@
         <div class="grid three patient-cards">
           <section class="patient-panel" id="billing">
             <h3>Pay a bill</h3>
-            <p>Review billing details without entering payment information.</p>
+            <p>Preview online payment for a sample bill.</p>
             <details>
               <summary>View billing details</summary>
               <dl class="patient-amounts">
                 <div><dt>Primary care visit</dt><dd>$120</dd></div>
                 <div><dt>Total shown</dt><dd>$120</dd></div>
               </dl>
-              <details>
-                <summary>View payment status</summary>
-                <p>No payment was processed.</p>
-              </details>
+              <div class="patient-payment" data-preview hidden>
+                <button type="button" class="btn primary" id="preview-payment" aria-controls="payment-result">Simulate a $120 payment</button>
+                <p class="patient-result" id="payment-result" role="status"
+                   data-message="Sample payment complete. Balance: $0. No money was charged.">Sample balance: $120.</p>
+              </div>
             </details>
           </section>
           <section class="patient-panel" id="assistance">
             <h3>Financial assistance</h3>
-            <p>Ask the billing office about financial assistance and how to apply.</p>
-            <a href="#rights">Explore patient billing resources</a>
+            <p>If a bill is difficult to pay, ask the billing office about discounts and payment plans.</p>
+            <details>
+              <summary>Prepare for a billing conversation</summary>
+              <ol class="patient-links">
+                <li>Ask which visits or services the assistance program covers.</li>
+                <li>Ask for eligibility rules, deadlines, and a list of documents, if needed.</li>
+                <li>Confirm how to apply securely and when to expect a response.</li>
+              </ol>
+            </details>
+            <a href="#rights">Read about billing rights and estimates</a>
           </section>
           <section class="patient-panel" id="donate">
             <h3>Donate</h3>
             <p>Review information about supporting neighborhood access to care.</p>
             <details>
-              <summary>View donation details</summary>
-              <p>Selected amount: $25 toward community outreach. No money was collected.</p>
+              <summary>Preview a donation</summary>
+              <p>Sample gifts support community outreach. Choose an example amount in US dollars.</p>
+              <div class="patient-fields patient-action" data-preview hidden>
+                <label>Sample amount
+                  <select id="donation-amount">
+                    <option value="25">$25</option>
+                    <option value="50">$50</option>
+                    <option value="100">$100</option>
+                  </select>
+                </label>
+                <button class="btn primary" type="button" data-sample="donation-amount" aria-controls="donation-result">Preview donation</button>
+                <p class="patient-result" id="donation-result" role="status" data-message="Sample donation: {item} for community outreach. No money was collected."></p>
+              </div>
             </details>
           </section>
         </div>
@@ -121,9 +206,16 @@
     <section class="wrap section" id="insurance">
       <div class="section-head"><h2>Insurance</h2></div>
       <div class="patient-panel">
-        <p>Confirm coverage for the service, clinician, and location with your health plan.</p>
+        <h3>Coverage to check before a visit</h3>
+        <p>These are examples of plan categories. Confirm participation with your insurer for the service, clinician, and location.</p>
+        <ul class="patient-links">
+          <li>Employer plans, including PPO and HMO plans. Check your insurer’s directory for the clinician and facility.</li>
+          <li>Individual and Marketplace plans. Ask about visit fees and whether the plan applies separate charges for tests.</li>
+          <li>Medicare and Medicaid plans. Ask your plan administrator which directory and coverage rules apply.</li>
+        </ul>
         <p>Ask about in-network costs, referrals or prior authorization, and differences in coverage for in-person or virtual visits.</p>
         <a href="https://www.healthcare.gov/coverage/what-marketplace-plans-cover/">Learn how Marketplace plans cover care at HealthCare.gov</a>
+        <p><a href="../regions.html" data-region-target="#regional-details">Find regional coverage information</a></p>
       </div>
     </section>
     <div class="locations">
@@ -134,9 +226,9 @@
             <h3>Find care</h3>
             <p>Browse by location, specialty, or visit type.</p>
             <ul class="patient-links">
-              <li><a href="../index.html#locations">See clinic locations</a></li>
-              <li><a href="../index.html#doctors">Browse the doctor directory</a></li>
-              <li><a href="../index.html#care">Compare visit options</a></li>
+              <li><a href="../index.html#locations" data-region-target="#clinics">See clinic locations</a></li>
+              <li><a href="../index.html#doctors" data-region-target="#providers">Browse the doctor directory</a></li>
+              <li><a href="../index.html#care" data-region-target="#visit-options">Compare visit options</a></li>
             </ul>
           </article>
           <article class="card">
@@ -151,6 +243,7 @@
             <h3>Medication tools</h3>
             <p>Look up information from other organizations. Ask a pharmacist to confirm what applies to you.</p>
             <ul class="patient-links">
+              <li><a href="../resources/index.html#medicines">Browse Northmere’s medicines index</a></li>
               <li><a href="https://medlineplus.gov/druginformation.html" rel="noreferrer">MedlinePlus medicines index</a></li>
               <li><a href="https://pill-id.webpoisoncontrol.org/" rel="noreferrer">Poison Control pill identifier</a></li>
               <li><a href="https://www.drugs.com/drug_interactions.html" rel="noreferrer">Drugs.com interaction checker</a></li>
@@ -173,6 +266,8 @@
           </article>
           <article class="patient-panel" id="nondiscrimination">
             <h3>Nondiscrimination notice</h3>
+            <p>Northmere Health’s demo is designed for equitable access. See the accessibility statement for keyboard, motion, and language options.</p>
+            <p><a href="../accessibility.html">Accessibility Statement</a></p>
             <p>For a health care civil rights concern, the U.S. Department of Health and Human Services explains how to contact its Office for Civil Rights.</p>
             <a href="https://www.hhs.gov/civil-rights/filing-a-complaint/index.html">HHS civil rights complaint information</a>
           </article>
@@ -182,7 +277,9 @@
   </main>
   <footer>
     <div class="wrap">
-      <a class="brand" href="../index.html">Northmere Health</a>
+      <a class="brand" href="../index.html" data-region-target="">Northmere Health</a>
+      <p><a href="../accessibility.html">Accessibility Statement</a></p>
+      <p><a href="#nondiscrimination">Nondiscrimination Notice</a></p>
       <p class="footer-note">Website by Sigmetix.</p>
     </div>
   </footer>
