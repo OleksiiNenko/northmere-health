@@ -15,19 +15,22 @@
 <a class="skip" href="#main">Saltar al contenido principal</a>
 <header>
   <div class="utility"><div class="wrap utility-inner">
-    <nav aria-label="Regiones, se abren en pestañas nuevas">
-      <span class="region-label">Regiones</span>
-      <a href="regions/abu-dhabi.html" data-booking-region="abu-dhabi" target="_blank" rel="noopener">Abu Dabi</a>
-      <a href="regions/canada.html" data-booking-region="canada" target="_blank" rel="noopener">Canadá</a>
-      <a href="regions/florida.html" data-booking-region="florida" target="_blank" rel="noopener">Florida</a>
-      <a href="regions/london.html" data-booking-region="london" target="_blank" rel="noopener">Londres</a>
-      <a href="regions/nevada.html" data-booking-region="nevada" target="_blank" rel="noopener">Nevada</a>
-      <a href="regions/ohio.html" data-booking-region="ohio" target="_blank" rel="noopener">Ohio</a>
-    </nav>
-    <nav aria-label="Recursos para pacientes">
+    <div class="region-picker">
+      <button type="button" id="region-toggle" aria-expanded="false" aria-controls="region-navigation"><span>Regiones</span></button>
+      <nav id="region-navigation" aria-label="Regiones, se abren en pestañas nuevas">
+        <span class="region-label">Regiones</span>
+        <a href="regions/abu-dhabi.html" data-booking-region="abu-dhabi" target="_blank" rel="noopener">Abu Dabi</a>
+        <a href="regions/canada.html" data-booking-region="canada" target="_blank" rel="noopener">Canadá</a>
+        <a href="regions/florida.html" data-booking-region="florida" target="_blank" rel="noopener">Florida</a>
+        <a href="regions/london.html" data-booking-region="london" target="_blank" rel="noopener">Londres</a>
+        <a href="regions/nevada.html" data-booking-region="nevada" target="_blank" rel="noopener">Nevada</a>
+        <a href="regions/ohio.html" data-booking-region="ohio" target="_blank" rel="noopener">Ohio</a>
+      </nav>
+    </div>
+    <nav class="utility-links" aria-label="Recursos para pacientes">
       <a id="header-phone" href="tel:+12025550146">(202) 555-0146</a>
       <a href="patient/index.html#portal">Portal del paciente</a>
-      <a href="patient/index.html#donate">Donar</a>
+      <a id="header-donate" href="patient/index.html#donate">Donar</a>
       <a href="../index.html" class="home-language" lang="en" hreflang="en">English</a>
     </nav>
   </div></div>
@@ -47,6 +50,7 @@
       </details>
       <a href="#patients">Pacientes y visitantes</a>
       <a href="resources/index.html">Biblioteca de salud</a>
+      <div class="mobile-patient-links"></div>
     </nav>
     <button class="btn primary nav-book" id="appointments" data-book>Pedir cita</button>
   </div>
@@ -81,7 +85,7 @@
     <div class="grid three" id="service-cards"></div>
   </div></section>
 
-  <section class="wrap section" id="doctors">
+  <section class="provider-directory" id="doctors"><div class="wrap section">
     <div class="section-head"><div><p class="eyebrow">NUESTRO EQUIPO</p><h2>Buscar un médico</h2></div><p class="requires-js">Consulta el directorio por nombre, especialidad o clínica.</p></div>
     <p id="regional-directory" hidden>Directorio regional para <strong></strong>. <a href="index.html#doctors">Ver el directorio completo</a></p>
     <form id="filters" class="filters requires-js" role="search" aria-label="Directorio médico">
@@ -110,7 +114,7 @@
         <h3>Dr. Rowan Ellery</h3><p><span class="specialty">Atención primaria</span><br><a href="#location-west">Clínica Westmere</a></p><p class="profile-rating">Calificación de ejemplo de 4,9 sobre 5</p>
       </article>
     </div>
-  </section>
+  </div></section>
 
   <section class="band locations" id="locations"><div class="wrap section">
     <div class="section-head"><div><p class="eyebrow">NUESTRAS CLÍNICAS</p><h2>Clínicas y cómo llegar</h2></div><p>Consulta la dirección y cómo acceder a cada clínica.</p></div>

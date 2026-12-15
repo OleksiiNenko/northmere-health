@@ -162,12 +162,50 @@ const { dialog, showDialog, book } = createAppointmentDialog({ scopedClinics, ac
 const menu = $("#menu-toggle");
 const navigation = $("#navigation");
 const megaMenu = $(".mega-menu");
+const regionToggle = $("#region-toggle");
+const regionPicker = $(".region-picker");
+const utilityLinks = $(".utility-links");
+const mobilePatientLinks = $(".mobile-patient-links");
+const headerPhone = $("#header-phone");
+const headerDonate = $("#header-donate");
+const compactHeader = matchMedia("(max-width: 760px)");
+
+function toggleRegions(open) {
+  regionToggle.setAttribute("aria-expanded", String(open));
+}
 
 function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   navigation.classList.toggle("open", open);
-  if (!open) megaMenu.open = false;
+  if (open) toggleRegions(false);
+  else megaMenu.open = false;
 }
+
+function arrangePatientLinks() {
+  if (compactHeader.matches) {
+    mobilePatientLinks.append(headerPhone, headerDonate);
+  } else {
+    utilityLinks.prepend(headerPhone);
+    utilityLinks.insertBefore(headerDonate, utilityLinks.querySelector(".home-language"));
+    toggleRegions(false);
+  }
+}
+compactHeader.addEventListener("change", arrangePatientLinks);
+arrangePatientLinks();
+
+regionToggle.addEventListener("click", () => {
+  const open = regionToggle.getAttribute("aria-expanded") === "false";
+  if (open) toggleMenu(false);
+  toggleRegions(open);
+});
+regionPicker.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !regionPicker.contains(event.relatedTarget)) toggleRegions(false);
+});
+$("#region-navigation").addEventListener("click", (event) => {
+  if (!compactHeader.matches || !event.target.closest("a")) return;
+  regionToggle.focus({ preventScroll: true });
+  toggleRegions(false);
+});
 menu.addEventListener("click", () => toggleMenu(menu.getAttribute("aria-expanded") === "false"));
 navigation.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -182,10 +220,14 @@ navigation.addEventListener("click", (event) => {
 document.addEventListener("click", (event) => {
   if (megaMenu.open && !megaMenu.contains(event.target)) megaMenu.open = false;
   if (menu.getAttribute("aria-expanded") === "true" && !event.target.closest(".main-nav")) toggleMenu(false);
+  if (!regionPicker.contains(event.target)) toggleRegions(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || dialog.open) return;
-  if (megaMenu.open) {
+  if (regionToggle.getAttribute("aria-expanded") === "true") {
+    toggleRegions(false);
+    regionToggle.focus();
+  } else if (megaMenu.open) {
     megaMenu.open = false;
     megaMenu.querySelector("summary").focus();
   } else if (menu.getAttribute("aria-expanded") === "true") {
@@ -209,6 +251,8 @@ function updateCareContact(clinic, name) {
 if (activeRegion) {
   updateCareContact(scopedClinics[0], activeRegion);
   regionLink.setAttribute("aria-current", "true");
+  regionToggle.querySelector("span").textContent = activeRegion;
+  regionToggle.setAttribute("aria-label", t(activeRegion + ", choose a region", activeRegion + ", elige una región"));
   for (const section of [$("#regional-directory"), $("#regional-locations")]) {
     section.hidden = false;
     section.querySelector("strong").textContent = activeRegion;
