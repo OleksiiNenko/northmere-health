@@ -96,6 +96,26 @@ h3{font-size:1.22rem;line-height:1.25;margin-bottom:.45rem}
 .filters{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) auto;align-items:end;gap:1rem}
 label{display:grid;gap:.3rem;font-weight:670}
 input,select{background:#fff;border:1px solid #829e95;border-radius:7px;color:var(--ink);min-width:0;width:100%;min-height:46px;padding:.55rem .7rem}
+
+@supports (appearance:base-select) and selector(::picker(select)){
+  select,select::picker(select){appearance:base-select}
+  select::picker(select){
+    box-sizing:border-box;
+    inline-size:anchor-size(width);
+    max-block-size:min(18rem,45dvb);
+    overflow:auto;
+    overscroll-behavior:contain;
+    border:1px solid #829e95;
+    border-radius:7px;
+    background:var(--white);
+    color:var(--ink);
+    box-shadow:0 8px 20px #183b3629;
+    font:inherit;
+  }
+  select option{min-block-size:44px;padding:.45rem .7rem;overflow-wrap:anywhere}
+  select option:is(:hover,:focus-visible,:checked){background:var(--mint);color:var(--ink)}
+  select:disabled{background:var(--paper);color:var(--muted)}
+}
 .result-count{color:var(--muted);margin:1rem 0}
 .provider-directory{background:#f0f5f2}
 #doctor-cards>.card,.hub-cards>.hub-provider{border-color:#bfd0c7;box-shadow:0 0 0 1px #103a4014,0 5px 14px #103a4012}
