@@ -2,14 +2,14 @@
 
 (() => {
   const regionNames = new Map([
-    ["abu-dhabi", ["Abu Dhabi", "Abu Dabi"]],
-    ["canada", ["Canada", "Canadá"]],
-    ["florida", ["Florida", "Florida"]],
-    ["london", ["London", "Londres"]],
-    ["nevada", ["Nevada", "Nevada"]],
-    ["ohio", ["Ohio", "Ohio"]]
+    ["ternwalk", ["Ternwalk", "Ternwalk"]],
+    ["alderquay", ["Alderquay", "Alderquay"]],
+    ["oakridge", ["Oakridge", "Oakridge"]],
+    ["copperfern", ["Copperfern", "Copperfern"]],
+    ["harbor-district", ["Harbor District", "Harbor District"]],
+    ["westmere", ["Westmere", "Westmere"]]
   ]);
-  const region = new URLSearchParams(location.search).get("region");
+  const region = canonicalRegionSlug(new URLSearchParams(location.search).get("region"));
   const labels = regionNames.get(region);
   if (!labels) return;
 

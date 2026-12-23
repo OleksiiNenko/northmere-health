@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="../index.html">
 <link rel="alternate" hreflang="es" href="index.html">
+<script src="../regions/region-redirect.js" defer></script>
 <script src="../appointments.js" defer></script>
 <script src="../app.js" defer></script>
 </head>
@@ -19,12 +20,12 @@
       <button type="button" id="region-toggle" aria-expanded="false" aria-controls="region-navigation"><span>Regiones</span></button>
       <nav id="region-navigation" aria-label="Regiones, se abren en pestañas nuevas">
         <span class="region-label">Regiones</span>
-        <a href="regions/abu-dhabi.html" data-booking-region="abu-dhabi" target="_blank" rel="noopener">Abu Dabi</a>
-        <a href="regions/canada.html" data-booking-region="canada" target="_blank" rel="noopener">Canadá</a>
-        <a href="regions/florida.html" data-booking-region="florida" target="_blank" rel="noopener">Florida</a>
-        <a href="regions/london.html" data-booking-region="london" target="_blank" rel="noopener">Londres</a>
-        <a href="regions/nevada.html" data-booking-region="nevada" target="_blank" rel="noopener">Nevada</a>
-        <a href="regions/ohio.html" data-booking-region="ohio" target="_blank" rel="noopener">Ohio</a>
+        <a href="regions/ternwalk.html" data-booking-region="ternwalk" target="_blank" rel="noopener">Ternwalk</a>
+        <a href="regions/alderquay.html" data-booking-region="alderquay" target="_blank" rel="noopener">Alderquay</a>
+        <a href="regions/oakridge.html" data-booking-region="oakridge" target="_blank" rel="noopener">Oakridge</a>
+        <a href="regions/copperfern.html" data-booking-region="copperfern" target="_blank" rel="noopener">Copperfern</a>
+        <a href="regions/harbor-district.html" data-booking-region="harbor-district" target="_blank" rel="noopener">Harbor District</a>
+        <a href="regions/westmere.html" data-booking-region="westmere" target="_blank" rel="noopener">Westmere</a>
       </nav>
     </div>
     <nav class="utility-links" aria-label="Recursos para pacientes">
@@ -39,7 +40,7 @@
     <button id="menu-toggle" aria-expanded="false" aria-controls="navigation">Menú</button>
     <nav id="navigation" aria-label="Navegación principal">
       <a href="#doctors">Buscar un médico</a>
-      <a href="#locations">Clínicas y cómo llegar</a>
+      <a href="#locations">Clínicas de barrio</a>
       <details class="mega-menu">
         <summary>Servicios</summary>
         <div class="mega-panel">
@@ -52,7 +53,7 @@
       <a href="resources/index.html">Biblioteca de salud</a>
       <div class="mobile-patient-links"></div>
     </nav>
-    <button class="btn primary nav-book" id="appointments" data-book>Pedir cita</button>
+    <button class="btn primary nav-book" id="appointments" data-book>Pedir una cita</button>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -61,28 +62,66 @@
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
       <p class="eyebrow">NORTHMERE HEALTH</p>
+      <p class="demo-note">Sitio de demostración · Clínica y profesionales ficticios</p>
       <h1 id="hero-heading">Atención cerca<br>de casa</h1>
       <p>Encuentra a un médico, visita una clínica o habla con tu equipo de atención en línea.</p>
     </div>
     <button id="motion" class="motion" type="button" aria-label="Reproducir el video de fondo" hidden><span aria-hidden="true">▶</span></button>
   </section>
   <div class="wrap action-wrap"><nav class="actions" aria-label="Acciones principales">
-    <a href="#doctors"><span class="icon" aria-hidden="true" data-icon="person"></span><span><strong>Buscar un médico</strong><small>Busca por nombre o especialidad</small></span></a>
-    <a href="#locations"><span class="icon" aria-hidden="true" data-icon="pin"></span><span><strong>Clínicas y cómo llegar</strong><small>Encuentra una clínica y planifica tu llegada</small></span></a>
-    <button data-book><span class="icon" aria-hidden="true" data-icon="calendar"></span><span><strong>Pedir cita</strong><small>Consulta los horarios</small></span></button>
+    <a href="#doctors"><span class="icon" aria-hidden="true" data-icon="person"></span><span><strong>Conoce al equipo</strong><small>Busca por nombre o especialidad</small></span></a>
+    <a href="#locations"><span class="icon" aria-hidden="true" data-icon="pin"></span><span><strong>Clínicas de barrio</strong><small>Encuentra una clínica y planifica tu llegada</small></span></a>
+    <button data-book><span class="icon" aria-hidden="true" data-icon="calendar"></span><span><strong>Ver horarios disponibles</strong><small>Consulta los horarios</small></span></button>
   </nav></div>
 
   <p class="wrap static-notice">El buscador, la selección de horarios y otras funciones interactivas requieren JavaScript. A continuación puedes consultar los médicos y las clínicas.</p>
 
   <section class="wrap section requires-js" id="care">
-    <div class="section-head"><div><p class="eyebrow">OPCIONES DE ATENCIÓN</p><h2>¿Dónde recibir atención?</h2></div><p>Consulta las opciones, desde los controles de rutina hasta la atención de emergencias.</p></div>
+    <div class="section-head"><div><p class="eyebrow">OPCIONES DE ATENCIÓN</p><h2>Elige el tipo de visita</h2></div><p>Consulta las opciones, desde los controles de rutina hasta la atención de emergencias.</p></div>
     <p class="region-contact"><strong id="care-contact-label">¿Tienes dudas sobre dónde recibir atención?</strong> <a id="care-phone" href="tel:+12025550146">(202) 555-0146</a></p>
     <div class="grid four" id="care-cards"></div>
   </section>
 
-  <section class="band requires-js" id="services"><div class="wrap section">
+  <section class="band" id="services"><div class="wrap section">
     <div class="section-head"><div><p class="eyebrow">ESPECIALIDADES</p><h2>Explora nuestros servicios</h2></div></div>
-    <div class="grid three" id="service-cards"></div>
+    <div class="grid three" id="service-cards">
+      <article class="card" data-service-id="primary-care">
+        <span class="icon" aria-hidden="true" data-icon="cross"></span>
+        <h3><a href="resources/primary-care.html">Atención primaria</a></h3>
+        <p>Consultas de rutina, atención preventiva y seguimiento.</p>
+        <button type="button" class="text-btn requires-js" data-service-detail="primary-care" aria-label="Ver opciones de cita para Atención primaria">Ver opciones de cita</button>
+      </article>
+      <article class="card" data-service-id="heart-care">
+        <span class="icon" aria-hidden="true" data-icon="heart"></span>
+        <h3><a href="resources/heart-care.html">Cardiología</a></h3>
+        <p>Consultas y seguimiento para la salud del corazón.</p>
+        <button type="button" class="text-btn requires-js" data-service-detail="heart-care" aria-label="Ver opciones de cita para Cardiología">Ver opciones de cita</button>
+      </article>
+      <article class="card" data-service-id="pediatrics">
+        <span class="icon" aria-hidden="true" data-icon="person"></span>
+        <h3><a href="resources/pediatrics.html">Pediatría</a></h3>
+        <p>Controles y seguimiento para niños y adolescentes.</p>
+        <button type="button" class="text-btn requires-js" data-service-detail="pediatrics" aria-label="Ver opciones de cita para Pediatría">Ver opciones de cita</button>
+      </article>
+      <article class="card" data-service-id="orthopedics">
+        <span class="icon" aria-hidden="true" data-icon="activity"></span>
+        <h3><a href="resources/orthopedics.html">Ortopedia</a></h3>
+        <p>Consultas por problemas articulares y de movilidad.</p>
+        <button type="button" class="text-btn requires-js" data-service-detail="orthopedics" aria-label="Ver opciones de cita para Ortopedia">Ver opciones de cita</button>
+      </article>
+      <article class="card" data-service-id="urgent-care">
+        <span class="icon" aria-hidden="true" data-icon="calendar"></span>
+        <h3><a href="resources/urgent-care.html">Atención urgente</a></h3>
+        <p>Consultas el mismo día para problemas que no son emergencias.</p>
+        <button type="button" class="text-btn requires-js" data-service-detail="urgent-care" aria-label="Ver opciones de cita para Atención urgente">Ver opciones de cita</button>
+      </article>
+      <article class="card" data-service-id="virtual-visits">
+        <span class="icon" aria-hidden="true" data-icon="screen"></span>
+        <h3><a href="resources/virtual-visits.html">Visitas virtuales</a></h3>
+        <p>Consultas por videollamada para seguimientos elegibles.</p>
+        <button type="button" class="text-btn requires-js" data-service-detail="virtual-visits" aria-label="Ver opciones de cita para Visitas virtuales">Ver opciones de cita</button>
+      </article>
+    </div>
   </div></section>
 
   <section class="provider-directory" id="doctors"><div class="wrap section">
@@ -92,6 +131,7 @@
       <label>Nombre del médico<input type="search" id="doctor-query" placeholder="Buscar por nombre"></label>
       <label>Especialidad<select id="specialty"><option value="">Todas las especialidades</option></select></label>
       <label>Clínica<select id="doctor-location"><option value="">Todas las clínicas</option></select></label>
+      <button class="btn primary" type="submit">Buscar</button>
     </form>
     <p class="result-count requires-js" id="result-count" role="status"></p>
     <div class="grid three" id="doctor-cards">
@@ -117,7 +157,7 @@
   </div></section>
 
   <section class="band locations" id="locations"><div class="wrap section">
-    <div class="section-head"><div><p class="eyebrow">NUESTRAS CLÍNICAS</p><h2>Clínicas y cómo llegar</h2></div><p>Consulta la dirección y cómo acceder a cada clínica.</p></div>
+    <div class="section-head"><div><p class="eyebrow">NUESTRAS CLÍNICAS</p><h2>Clínicas de barrio</h2></div><p>Consulta la dirección y cómo acceder a cada clínica.</p></div>
     <p id="regional-locations" hidden>Clínicas para <strong></strong>. <a id="regional-hub" href="regions.html">Servicios y cobertura de la región</a> · <a href="index.html#locations">Ver todas las clínicas</a></p>
     <nav class="resource-links clinic-regions" aria-label="Zonas de las clínicas Northmere">
       <a href="#location-harbor" data-region="harbor">Distrito Harbor</a>
@@ -150,7 +190,7 @@
     <div class="section-head"><div><p class="eyebrow">PACIENTES Y VISITANTES</p><h2>Planifica y gestiona tu atención</h2></div></div>
     <div class="grid two">
       <article class="support"><span class="icon" aria-hidden="true" data-icon="calendar"></span><h3>Recibir atención</h3><button data-book>Pedir una cita</button><a href="patient/index.html#second-opinion">Solicitar una segunda opinión virtual</a></article>
-      <article class="support"><span class="icon" aria-hidden="true" data-icon="heart"></span><h3>¿Necesitas ayuda?</h3><a href="patient/index.html#billing">Pagar una factura</a><a href="patient/index.html#portal">Portal del paciente</a><a href="patient/index.html#records">Solicitar tu historia clínica</a></article>
+      <article class="support"><span class="icon" aria-hidden="true" data-icon="heart"></span><h3>Ayuda para pacientes</h3><a href="patient/index.html#billing">Pagar una factura</a><a href="patient/index.html#portal">Portal del paciente</a><a href="patient/index.html#records">Solicitar tu historia clínica</a></article>
     </div>
   </section>
 
@@ -168,7 +208,7 @@
     <div><h2>Pacientes y visitantes</h2><a href="patient/index.html#portal">Portal del paciente</a><a href="patient/index.html#records">Historia clínica</a><a href="resources/index.html">Biblioteca de salud</a></div>
     <div><h2>Facturación y seguro</h2><a href="patient/index.html#pricing">Transparencia de precios</a><a href="patient/index.html#assistance">Ayuda financiera</a><a href="patient/index.html#insurance">Seguro médico</a><a href="patient/index.html#rights">Derechos de facturación</a></div>
     <div><h2>Northmere Health</h2><a href="#locations">Nuestras clínicas</a><a href="regions.html">Regiones</a><a href="resources/index.html#services">Nuestros servicios</a><a href="patient/index.html#donate">Donar</a></div>
-    <div><h2>Información del sitio</h2><a href="accessibility.html">Declaración de accesibilidad</a><a href="patient/index.html#nondiscrimination">Aviso de no discriminación</a><a href="search.html">Buscar en Northmere</a><button data-info="privacy">Privacidad</button><a href="../index.html" class="home-language" lang="en" hreflang="en">English</a></div>
+    <div><h2>Información del sitio</h2><a href="accessibility.html">Declaración de accesibilidad</a><a href="patient/index.html#nondiscrimination">Aviso de no discriminación</a><a href="search.html">Buscar en Northmere</a><a href="privacy.html">Privacidad</a><a href="../index.html" class="home-language" lang="en" hreflang="en">English</a></div>
   </div>
   <p class="footer-note">Sitio web de Sigmetix.</p>
 </div></footer>
