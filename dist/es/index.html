@@ -44,7 +44,7 @@
       <details class="mega-menu">
         <summary>Servicios</summary>
         <div class="mega-panel">
-          <div><h2>Opciones de atención</h2><a href="#care" class="requires-js">Dónde recibir atención</a><a href="resources/index.html#services">Ver servicios</a><a href="resources/virtual-visits.html">Visitas virtuales</a></div>
+          <div><h2>Opciones de atención</h2><a href="#care">Dónde recibir atención</a><a href="resources/index.html#services">Ver servicios</a><a href="resources/virtual-visits.html">Visitas virtuales</a></div>
           <div><h2>Recursos para pacientes</h2><a href="patient/index.html#tools">Herramientas de salud</a><a href="patient/index.html#pricing">Calcular costos</a><a href="patient/index.html#insurance">Seguro médico</a></div>
           <div><h2>Biblioteca de salud</h2><a href="resources/index.html#conditions">Enfermedades de la A a la Z</a><a href="resources/index.html#medicines">Medicamentos de la A a la Z</a><a href="resources/editorial.html">Política editorial</a><a href="search.html">Buscar en Northmere</a></div>
         </div>
@@ -68,18 +68,49 @@
     </div>
     <button id="motion" class="motion" type="button" aria-label="Reproducir el video de fondo" hidden><span aria-hidden="true">▶</span></button>
   </section>
-  <div class="wrap action-wrap"><nav class="actions" aria-label="Acciones principales">
-    <a href="#doctors"><span class="icon" aria-hidden="true" data-icon="person"></span><span><strong>Conoce al equipo</strong><small>Busca por nombre o especialidad</small></span></a>
-    <a href="#locations"><span class="icon" aria-hidden="true" data-icon="pin"></span><span><strong>Clínicas de barrio</strong><small>Encuentra una clínica y planifica tu llegada</small></span></a>
-    <button data-book><span class="icon" aria-hidden="true" data-icon="calendar"></span><span><strong>Ver horarios disponibles</strong><small>Consulta los horarios</small></span></button>
-  </nav></div>
+  <div class="wrap action-wrap">
+    <nav class="actions" aria-label="Acciones principales">
+      <a href="#doctors"><span class="icon" aria-hidden="true" data-icon="person"></span><span><strong>Conoce al equipo</strong><small>Busca por nombre o especialidad</small></span></a>
+      <a href="#locations"><span class="icon" aria-hidden="true" data-icon="pin"></span><span><strong>Clínicas de barrio</strong><small>Encuentra una clínica y planifica tu llegada</small></span></a>
+      <button data-book><span class="icon" aria-hidden="true" data-icon="calendar"></span><span><strong>Ver horarios disponibles</strong><small>Prueba cómo pedir una cita</small></span></button>
+    </nav>
+    <a class="care-jump text-btn" href="#care">Dónde recibir atención</a>
+  </div>
 
   <p class="wrap static-notice">El buscador, la selección de horarios y otras funciones interactivas requieren JavaScript. A continuación puedes consultar los médicos y las clínicas.</p>
 
-  <section class="wrap section requires-js" id="care">
-    <div class="section-head"><div><p class="eyebrow">OPCIONES DE ATENCIÓN</p><h2>Elige el tipo de visita</h2></div><p>Consulta las opciones, desde los controles de rutina hasta la atención de emergencias.</p></div>
+  <section class="wrap section" id="care" tabindex="-1" aria-labelledby="care-heading">
+    <div class="section-head"><div><p class="eyebrow">OPCIONES DE ATENCIÓN</p><h2 id="care-heading">Elige el tipo de visita</h2></div><p>Consulta las opciones, desde los controles de rutina hasta la atención de emergencias.</p></div>
     <p class="region-contact"><strong id="care-contact-label">¿Tienes dudas sobre dónde recibir atención?</strong> <a id="care-phone" href="tel:+12025550146">(202) 555-0146</a></p>
-    <div class="grid four" id="care-cards"></div>
+    <div class="grid four" id="care-cards">
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="cross"></span>
+        <h3>Atención primaria</h3>
+        <p>Controles de rutina y seguimiento.</p>
+        <a class="text-btn" href="resources/primary-care.html">Sobre la atención primaria</a>
+        <button class="text-btn" type="button" data-filter="primary-care" hidden>Buscar atención primaria</button>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="calendar"></span>
+        <h3>Atención urgente</h3>
+        <p>Atención el mismo día para problemas que no son emergencias.</p>
+        <a class="text-btn" href="resources/urgent-care.html">Sobre la atención urgente</a>
+        <button class="text-btn" type="button" data-filter="urgent-care" hidden>Consultar atención urgente</button>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="activity"></span>
+        <h3>Emergencias</h3>
+        <p>En una emergencia que pone en riesgo la vida, llama al número local de emergencias.</p>
+        <button class="text-btn" type="button" data-info="emergency">Información sobre emergencias</button>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="screen"></span>
+        <h3>Visitas virtuales</h3>
+        <p>Habla en línea con un integrante del equipo de atención.</p>
+        <a class="text-btn" href="resources/virtual-visits.html">Sobre las visitas virtuales</a>
+        <button class="text-btn" type="button" data-service-detail="virtual-visits" hidden>Explorar visitas virtuales</button>
+      </article>
+    </div>
   </section>
 
   <section class="band" id="services"><div class="wrap section">
