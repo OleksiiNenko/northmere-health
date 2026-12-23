@@ -44,7 +44,7 @@
       <details class="mega-menu">
         <summary>Services</summary>
         <div class="mega-panel">
-          <div><h2>Care options</h2><a href="#care" class="requires-js">Where to get care</a><a href="resources/index.html#services">Browse services</a><a href="resources/virtual-visits.html">Virtual Visits</a></div>
+          <div><h2>Care options</h2><a href="#care">Where to get care</a><a href="resources/index.html#services">Browse services</a><a href="resources/virtual-visits.html">Virtual Visits</a></div>
           <div><h2>Patient resources</h2><a href="patient/index.html#tools">Health tools</a><a href="patient/index.html#pricing">Estimate costs</a><a href="patient/index.html#insurance">Insurance</a></div>
           <div><h2>Health Library</h2><a href="resources/index.html#conditions">Conditions A–Z</a><a href="resources/index.html#medicines">Medicines A–Z</a><a href="resources/editorial.html">Editorial policy</a><a href="search.html">Search Northmere</a></div>
         </div>
@@ -68,18 +68,49 @@
     </div>
     <button id="motion" class="motion" type="button" aria-label="Play background video" hidden><span aria-hidden="true">▶</span></button>
   </section>
-  <div class="wrap action-wrap"><nav class="actions" aria-label="Popular actions">
-    <a href="#doctors"><span class="icon" aria-hidden="true" data-icon="person"></span><span><strong>Meet the care team</strong><small>Browse by name or specialty</small></span></a>
-    <a href="#locations"><span class="icon" aria-hidden="true" data-icon="pin"></span><span><strong>Neighborhood clinics</strong><small>Find a clinic and plan your arrival</small></span></a>
-    <button data-book><span class="icon" aria-hidden="true" data-icon="calendar"></span><span><strong>See available times</strong><small>See visit times</small></span></button>
-  </nav></div>
+  <div class="wrap action-wrap">
+    <nav class="actions" aria-label="Popular actions">
+      <a href="#doctors"><span class="icon" aria-hidden="true" data-icon="person"></span><span><strong>Meet the care team</strong><small>Browse by name or specialty</small></span></a>
+      <a href="#locations"><span class="icon" aria-hidden="true" data-icon="pin"></span><span><strong>Neighborhood clinics</strong><small>Find a clinic and plan your arrival</small></span></a>
+      <button data-book><span class="icon" aria-hidden="true" data-icon="calendar"></span><span><strong>See available times</strong><small>Preview an appointment</small></span></button>
+    </nav>
+    <a class="care-jump text-btn" href="#care">Where to get care</a>
+  </div>
 
   <p class="wrap static-notice">Search, appointment tools and other interactive features require JavaScript. You can still browse the doctors and clinics below.</p>
 
-  <section class="wrap section requires-js" id="care">
-    <div class="section-head"><div><p class="eyebrow">CARE OPTIONS</p><h2>Choose a visit type</h2></div><p>Explore visit options, from routine checkups to emergency care.</p></div>
+  <section class="wrap section" id="care" tabindex="-1" aria-labelledby="care-heading">
+    <div class="section-head"><div><p class="eyebrow">CARE OPTIONS</p><h2 id="care-heading">Choose a visit type</h2></div><p>Explore visit options, from routine checkups to emergency care.</p></div>
     <p class="region-contact"><strong id="care-contact-label">Questions about where to go?</strong> <a id="care-phone" href="tel:+12025550146">(202) 555-0146</a></p>
-    <div class="grid four" id="care-cards"></div>
+    <div class="grid four" id="care-cards">
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="cross"></span>
+        <h3>Primary Care</h3>
+        <p>Routine checkups and ongoing care.</p>
+        <a class="text-btn" href="resources/primary-care.html">About primary care</a>
+        <button class="text-btn" type="button" data-filter="primary-care" hidden>Find primary care</button>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="calendar"></span>
+        <h3>Urgent Care</h3>
+        <p>Same-day care for non-emergency concerns.</p>
+        <a class="text-btn" href="resources/urgent-care.html">About urgent care</a>
+        <button class="text-btn" type="button" data-filter="urgent-care" hidden>Explore urgent care</button>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="activity"></span>
+        <h3>Emergency Care</h3>
+        <p>In a life-threatening emergency, call your local emergency number.</p>
+        <button class="text-btn" type="button" data-info="emergency">About emergency care</button>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true" data-icon="screen"></span>
+        <h3>Virtual Visits</h3>
+        <p>Meet with a care team member online.</p>
+        <a class="text-btn" href="resources/virtual-visits.html">About virtual visits</a>
+        <button class="text-btn" type="button" data-service-detail="virtual-visits" hidden>Explore virtual visits</button>
+      </article>
+    </div>
   </section>
 
   <section class="band" id="services"><div class="wrap section">

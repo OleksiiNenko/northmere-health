@@ -51,29 +51,23 @@ const offersService = offersAppointmentService;
 const scopeOffers = (service) => scopedClinics.some((clinic) => offersService(clinic, service));
 const options = (values) => values.map(([value, label]) => new Option(label, value).outerHTML).join("");
 const button = (label, attribute) => '<button type="button" class="text-btn" ' + attribute + '>' + label + '</button>';
-const card = (name, symbol, content, action) =>
-  '<article class="card">' + (symbol ? '<span class="icon" aria-hidden="true">' + icon(symbol) + '</span>' : "") +
-  '<h3>' + name + '</h3><p>' + content + '</p>' + action + '</article>';
+const card = (name, content, action) =>
+  '<article class="card"><h3>' + name + '</h3><p>' + content + '</p>' + action + '</article>';
 
 services.forEach((entry, id) => {
   entry.hidden = id !== "virtual-visits" && !scopeOffers(id);
 });
 
-function careRoute(id, label) {
-  return scopeOffers(id) ? button(label, 'data-filter="' + id + '"')
-    : '<a class="text-btn" href="index.html#doctors">' + t("Browse the full provider directory", "Ver el directorio médico completo") + '</a>';
+for (const control of document.querySelectorAll("#care-cards button[hidden]")) {
+  const fallback = control.closest(".card").querySelector("a");
+  if (control.dataset.filter && !scopeOffers(control.dataset.filter)) {
+    fallback.href = "index.html#doctors";
+    fallback.textContent = t("Browse the full provider directory", "Ver el directorio médico completo");
+  } else {
+    fallback.hidden = true;
+    control.hidden = false;
+  }
 }
-$("#care-cards").innerHTML = [
-  card(serviceName("primary-care"), "cross", t("Routine checkups and ongoing care.", "Controles de rutina y seguimiento."),
-    careRoute("primary-care", t("Find primary care", "Buscar atención primaria"))),
-  card(serviceName("urgent-care"), "calendar", t("Same-day care for non-emergency concerns.", "Atención el mismo día para problemas que no son emergencias."),
-    careRoute("urgent-care", t("Explore urgent care", "Consultar atención urgente"))),
-  card(t("Emergency Care", "Emergencias"), "activity",
-    t("Immediate help for a life-threatening emergency.", "Ayuda inmediata ante una emergencia que pone en riesgo la vida."),
-    button(t("About emergency care", "Información sobre emergencias"), 'data-info="emergency"')),
-  card(serviceName("virtual-visits"), "screen", t("Meet with a care team member online.", "Habla en línea con un integrante del equipo de atención."),
-    button(t("Explore virtual visits", "Explorar visitas virtuales"), 'data-service-detail="virtual-visits"'))
-].join("");
 
 clinicCards.forEach((entry) => {
   const id = entry.dataset.clinic;
@@ -146,7 +140,7 @@ function renderLibrary(letter) {
     control.setAttribute("aria-pressed", String(control.dataset.letter === letter))
   );
   $("#library-cards").innerHTML = guides.flatMap(([name, description], index) => letter === "all" || name.startsWith(letter)
-    ? [card(name, null, description, button(t("Read guide", "Leer la guía"), 'data-article="' + index + '" aria-label="' +
+    ? [card(name, description, button(t("Read guide", "Leer la guía"), 'data-article="' + index + '" aria-label="' +
       t("Read guide: " + name, "Leer la guía: " + name) + '"'))]
     : []).join("");
 }
@@ -253,6 +247,11 @@ if (activeRegion) {
     section.querySelector("strong").textContent = activeRegion;
   }
   $("#regional-hub").href = regionLink.href;
+  for (const link of document.querySelectorAll('a[href^="patient/index.html"]')) {
+    const destination = new URL(link.href);
+    destination.searchParams.set("region", regionKey);
+    link.href = destination.href;
+  }
 }
 clinicLinks.forEach((link) => {
   const clinic = clinics.get(link.dataset.region);
