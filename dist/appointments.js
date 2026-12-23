@@ -4,12 +4,12 @@ const isSpanishBooking = document.documentElement.lang === "es";
 const appointmentText = (english, spanish) => isSpanishBooking ? spanish : english;
 
 const regionalClinics = new Map([
-  ["abu-dhabi", ["ridge"]],
-  ["canada", ["harbor", "west"]],
-  ["florida", ["ridge"]],
-  ["london", ["ridge", "harbor", "west"]],
-  ["nevada", ["harbor"]],
-  ["ohio", ["west", "harbor", "ridge"]]
+  ["ternwalk", ["ridge"]],
+  ["alderquay", ["harbor", "west"]],
+  ["oakridge", ["ridge"]],
+  ["copperfern", ["ridge", "harbor", "west"]],
+  ["harbor-district", ["harbor"]],
+  ["westmere", ["west", "harbor", "ridge"]]
 ]);
 const appointmentServiceNames = new Map([
   ["primary-care", appointmentText("Primary Care", "Atención primaria")],
@@ -70,11 +70,11 @@ function createAppointmentDialog({ scopedClinics, activeRegion }) {
     );
     const visitOptions = options([["", t("Choose a visit type", "Elige un tipo de visita")], ...allowedServices.map((id) => [id, serviceName(id)])]);
     showDialog(t("Appointments", "Citas"), (scope ? "<p>" + scope + "</p>" : "") +
-      "<p>" + t("Preview a visit using sample appointment times.", "Explora una cita con horarios de ejemplo.") + "</p>" +
+      "<p>" + t("Demo only. Choose a sample time to preview a visit.", "Solo demostración. Elige un horario de ejemplo para simular una cita.") + "</p>" +
       '<form class="booking" id="booking"><label>' + t("Visit type", "Tipo de visita") + '<select name="specialty" required>' +
       visitOptions + '</select></label><label>' + t("Location", "Lugar") + '<select name="location" required></select></label><label>' +
       t("Visit time", "Horario de la cita") + '<select name="time" required></select></label><button class="btn primary" type="submit">' +
-      t("Confirm visit", "Confirmar cita") + '</button></form>');
+      t("Confirm demo visit", "Confirmar cita de demostración") + '</button></form>');
 
     const form = dialog.querySelector("#booking");
     const specialty = form.elements.specialty;

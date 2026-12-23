@@ -17,7 +17,7 @@ document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = ic
 const isSpanish = document.documentElement.lang === "es";
 const t = (english, spanish) => isSpanish ? spanish : english;
 const params = new URLSearchParams(location.search);
-const regionKey = params.get("region");
+const regionKey = canonicalRegionSlug(params.get("region"));
 const regionLink = [...document.querySelectorAll("[data-booking-region]")].find(
   (link) => link.dataset.bookingRegion === regionKey
 );
@@ -44,15 +44,9 @@ const doctors = [...document.querySelectorAll("#doctor-cards article")].map((ent
   image: Number(entry.dataset.image)
 }));
 const scopedDoctors = doctors.filter((doctor) => clinicInScope(doctor.clinic));
-const services = new Map([
-  ["primary-care", [appointmentServiceNames.get("primary-care"), "cross", t("Routine visits, preventive care and ongoing support.", "Consultas de rutina, atención preventiva y seguimiento.")]],
-  ["heart-care", [appointmentServiceNames.get("heart-care"), "heart", t("Consultations and follow-up for heart health.", "Consultas y seguimiento para la salud del corazón.")]],
-  ["pediatrics", [appointmentServiceNames.get("pediatrics"), "person", t("Checkups and ongoing care for children and teens.", "Controles y seguimiento para niños y adolescentes.")]],
-  ["orthopedics", [appointmentServiceNames.get("orthopedics"), "activity", t("Appointments for joint and movement concerns.", "Consultas por problemas articulares y de movilidad.")]],
-  ["urgent-care", [appointmentServiceNames.get("urgent-care"), "calendar", t("Same-day visits for non-emergency concerns.", "Consultas el mismo día para problemas que no son emergencias.")]],
-  ["virtual-visits", [appointmentServiceNames.get("virtual-visits"), "screen", t("Video appointments for eligible follow-ups.", "Consultas por videollamada para seguimientos elegibles.")]]
-]);
-const serviceName = (id) => services.get(id)[0];
+const services = new Map([...document.querySelectorAll("#service-cards [data-service-id]")]
+  .map((entry) => [entry.dataset.serviceId, entry]));
+const serviceName = (id) => appointmentServiceNames.get(id);
 const offersService = offersAppointmentService;
 const scopeOffers = (service) => scopedClinics.some((clinic) => offersService(clinic, service));
 const options = (values) => values.map(([value, label]) => new Option(label, value).outerHTML).join("");
@@ -61,11 +55,9 @@ const card = (name, symbol, content, action) =>
   '<article class="card">' + (symbol ? '<span class="icon" aria-hidden="true">' + icon(symbol) + '</span>' : "") +
   '<h3>' + name + '</h3><p>' + content + '</p>' + action + '</article>';
 
-$("#service-cards").innerHTML = [...services].filter(([id]) => id === "virtual-visits" || scopeOffers(id))
-  .map(([id, [name, symbol, description]]) => card(name, symbol, description, button(
-    id === "virtual-visits" ? t("Explore virtual visits", "Explorar visitas virtuales") : t("About " + name, "Sobre " + name),
-    'data-service-detail="' + id + '"'
-  ))).join("");
+services.forEach((entry, id) => {
+  entry.hidden = id !== "virtual-visits" && !scopeOffers(id);
+});
 
 function careRoute(id, label) {
   return scopeOffers(id) ? button(label, 'data-filter="' + id + '"')
@@ -124,7 +116,10 @@ function renderDoctors() {
 }
 
 $("#filters").addEventListener("input", renderDoctors);
-$("#filters").addEventListener("submit", (event) => event.preventDefault());
+$("#filters").addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderDoctors();
+});
 renderDoctors();
 
 const guides = [
@@ -272,11 +267,6 @@ clinicLinks.forEach((link) => {
 });
 
 const info = {
-  privacy: [
-    t("Privacy", "Privacidad"),
-    t("The demo does not collect personal or medical information, process payments, submit appointments, or use analytics scripts.",
-      "La demostración no recopila información personal o médica, no procesa pagos, no reserva citas y no utiliza scripts de analítica.")
-  ],
   emergency: [
     t("Emergency Care", "Emergencias"),
     t("In a life-threatening emergency, call your local emergency number. This website cannot assess symptoms or arrange emergency care.",
@@ -311,11 +301,11 @@ document.addEventListener("click", (event) => {
       '" data-clinic="' + clinic.id + '" data-doctor-name="' + doctor.name + '">' + t("Book a Visit", "Pedir una cita") + '</button>');
   } else if (data.serviceDetail) {
     const id = data.serviceDetail;
-    const [name, , description] = services.get(id);
+    const description = services.get(id).querySelector("p").textContent;
     const available = scopedClinics.filter((clinic) => offersService(clinic, id));
     const locations = available.length ? "<h3>" + t("Available at", "Disponible en") + "</h3><ul>" +
       available.map(({ name: clinicName }) => "<li>" + clinicName + "</li>").join("") + "</ul>" : "";
-    showDialog(name, "<p>" + description + "</p>" + locations +
+    showDialog(serviceName(id), "<p>" + description + "</p>" + locations +
       '<p><a href="resources/' + id + '.html">' + t("Read about this service", "Más información sobre este servicio") +
       '</a></p><button class="btn primary" data-book data-service="' + id + '">' + t("See visit times", "Consultar horarios") + '</button>');
   } else if (data.locationDetail) {
