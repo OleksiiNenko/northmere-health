@@ -41,6 +41,7 @@ html:not(.is-enhanced) :is(.requires-js,[data-book],[data-info],[data-icon]:empt
 .primary{background:var(--teal);color:#fff}
 .primary:hover{background:var(--deep)}
 .primary:disabled{background:#e1ebe6;color:#425960;cursor:default}
+.nav-book{white-space:nowrap}
 #menu-toggle{display:none}
 .hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(480px,45vw,650px);background:#193f40 url(assets/clinic.webp) center 48%/cover no-repeat;color:#fff}
 .hero video,.hero-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -49,12 +50,14 @@ html:not(.is-enhanced) :is(.requires-js,[data-book],[data-info],[data-icon]:empt
 .hero-inner{padding-block:75px 105px}
 .eyebrow{margin:0 0 .65rem;font-size:.875rem;font-weight:800;letter-spacing:.14em;color:var(--teal)}
 .hero .eyebrow{color:#b9e8d4}
+.demo-note{display:inline-block;width:fit-content;max-width:100%;margin:0 0 .8rem;padding:.25rem .6rem;border-radius:4px;background:var(--mint);color:var(--ink);font-size:.875rem;font-weight:750}
 h1,h2,h3,p{margin-top:0}
 h1,h2{font-family:Georgia,serif;font-weight:500}
 h1{font-size:clamp(3.9rem,7.5vw,7.6rem);line-height:.92;letter-spacing:-.055em;margin-bottom:1.4rem}
 .hero p:last-child{font-size:clamp(1rem,1.6vw,1.25rem);max-width:420px;margin-bottom:0}
 .motion{position:absolute;right:max(24px,calc((100% - var(--wrap))/2));bottom:73px;width:48px;height:48px;border:1px solid #fff;border-radius:50%;color:#fff;background:#123334cf}
 .action-wrap{position:relative;margin-top:-39px}
+.care-jump{display:inline-flex;align-items:center;margin-top:.35rem}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #183b3615;overflow:hidden}
 html:not(.is-enhanced) .actions{grid-template-columns:repeat(2,1fr)}
 .actions a,.actions button{display:flex;align-items:center;gap:1rem;padding:1.4rem clamp(.8rem,2.35vw,2rem);text-decoration:none;text-align:left;background:#fff;border:0}
@@ -90,7 +93,7 @@ h3{font-size:1.22rem;line-height:1.25;margin-bottom:.45rem}
 .text-btn:hover,.support button:hover{color:#153a3c}
 .band{background:var(--paper)}
 .locations{background:#eaf5ee}
-.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1rem}
+.filters{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) auto;align-items:end;gap:1rem}
 label{display:grid;gap:.3rem;font-weight:670}
 input,select{background:#fff;border:1px solid #829e95;border-radius:7px;color:var(--ink);min-width:0;width:100%;min-height:46px;padding:.55rem .7rem}
 .result-count{color:var(--muted);margin:1rem 0}
@@ -103,6 +106,7 @@ input,select{background:#fff;border:1px solid #829e95;border-radius:7px;color:va
 .support{background:#eef7f3}
 .support button,.support a{display:block}
 .support a,.resource-links a,.region-contact a{font-weight:750;color:var(--teal);text-underline-offset:.18em}
+.region-contact a{white-space:nowrap}
 .support a{padding-block:.55rem}
 .resource-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
 .clinic-regions{margin-bottom:1.25rem}
@@ -163,7 +167,7 @@ dialog::backdrop{background:#0c292bc9}
   .main-nav{min-height:69px}
   .brand{font-size:1.3rem;gap:.4rem}
   .mark{width:27px;height:27px}
-  .nav-book{font-size:.875rem;padding:.4rem .6rem}
+  .nav-book{min-width:0;padding:.4rem .6rem;font-size:.875rem;line-height:1.15;white-space:normal}
   .hero{min-height:490px;background-position:60% center}
   .hero video{object-position:60% center}
   .hero-shade{background:linear-gradient(90deg,#0a272aee,#0a292bc9 42%,#0a292bbf)}
@@ -174,6 +178,7 @@ dialog::backdrop{background:#0c292bc9}
   .section-head{display:block}
   .section-head>p{margin-top:.65rem}
   .three,.four,.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:470px){
   .actions,.three,.two,.filters{grid-template-columns:1fr}
@@ -189,7 +194,6 @@ dialog::backdrop{background:#0c292bc9}
   .hero h1{font-size:clamp(3rem,12vw,3.75rem);margin-bottom:1rem}
   .motion{width:44px;height:44px;bottom:46px}
   .brand{font-size:1.12rem}
-  .nav-book{white-space:nowrap}
 }
 @media(max-width:430px){
   html:not(.is-enhanced) #region-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -203,11 +207,12 @@ dialog::backdrop{background:#0c292bc9}
   .main-nav .mark{display:none}
   .main-nav{gap:.3rem}
   #top.hero{min-height:276px}
-  #top .hero-inner{padding-block:20px 62px}
+  #top .hero-inner{padding-block:12px 62px}
   #top .hero-inner .eyebrow{margin-bottom:.4rem}
   #top .hero-inner h1{font-size:2.55rem;margin-bottom:.75rem}
   #top .hero-inner p:last-child{max-width:25rem}
   .hero + .action-wrap .actions :is(a,button){min-height:44px;padding-block:.3rem}
+  .care-jump{align-items:flex-start;margin-top:.1rem;padding-top:.15rem}
 }
 @media(min-width:471px) and (max-width:760px) and (max-height:760px){
   #top.hero{min-height:390px}

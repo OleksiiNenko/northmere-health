@@ -8,7 +8,7 @@
   --hub-card-width: 15rem;
 }
 
-.hub-abu-dhabi {
+.hub-ternwalk {
   --hub-bg: #f4eadb;
   --hub-bg-text: #2d251d;
   --hub-accent: #785020;
@@ -16,7 +16,7 @@
   --hub-border: #dec9ab;
 }
 
-.hub-canada {
+.hub-alderquay {
   --hub-bg: #e4eee7;
   --hub-accent: #20553d;
   --hub-mist: #f1f6f1;
@@ -24,7 +24,7 @@
   --hub-image-ratio: 1;
 }
 
-.hub-florida {
+.hub-oakridge {
   --hub-bg: #12474d;
   --hub-bg-text: #fff;
   --hub-accent: #175960;
@@ -33,7 +33,7 @@
   --hub-image-ratio: 1.45;
 }
 
-.hub-london {
+.hub-copperfern {
   --hub-bg: #352b42;
   --hub-bg-text: #fff;
   --hub-accent: #583e63;
@@ -42,7 +42,7 @@
   --hub-card-width: 18rem;
 }
 
-.hub-nevada {
+.hub-harbor-district {
   --hub-bg: #f4e6d8;
   --hub-bg-text: #35271c;
   --hub-accent: #854a2a;
@@ -51,7 +51,7 @@
   --hub-image-ratio: 1.5;
 }
 
-.hub-ohio {
+.hub-westmere {
   --hub-bg: #143b34;
   --hub-bg-text: #fff;
   --hub-accent: #205547;
@@ -138,11 +138,11 @@ img.hub-hero-media {
   background: var(--hub-mist);
 }
 
-.hub-florida .hub-hero-media img {
+.hub-oakridge .hub-hero-media img {
   border-radius: 5rem 1rem 1rem 1rem;
 }
 
-.hub-london .hub-hero-media img {
+.hub-copperfern .hub-hero-media img {
   border-radius: .25rem 4rem .25rem .25rem;
 }
 
@@ -182,15 +182,15 @@ img.hub-hero-media {
   border-color: var(--ink);
 }
 
-.hub-florida .hub-hero .hub-actions .primary,
-.hub-ohio .hub-hero .hub-actions .primary {
+.hub-oakridge .hub-hero .hub-actions .primary,
+.hub-westmere .hub-hero .hub-actions .primary {
   color: #123b35;
   background: #d2efe7;
   border-color: #d2efe7;
 }
 
-.hub-florida .hub-hero .hub-actions .primary:hover,
-.hub-ohio .hub-hero .hub-actions .primary:hover {
+.hub-oakridge .hub-hero .hub-actions .primary:hover,
+.hub-westmere .hub-hero .hub-actions .primary:hover {
   background: #b7e3d5;
   border-color: #b7e3d5;
 }
@@ -343,21 +343,21 @@ ol.hub-cards > li::before {
 }
 
 @media (min-width: 761px) {
-  .hub-london .hub-hero-media {
+  .hub-copperfern .hub-hero-media {
     grid-column: 1;
     grid-row: 1;
   }
 
-  .hub-london .hub-hero-copy {
+  .hub-copperfern .hub-hero-copy {
     grid-column: 2;
     grid-row: 1;
   }
 
-  .hub-ohio .hub-hero .wrap {
+  .hub-westmere .hub-hero .wrap {
     row-gap: 1.6rem;
   }
 
-  .hub-ohio .hub-hero-media {
+  .hub-westmere .hub-hero-media {
     grid-column: 2;
     grid-row: 1;
   }
@@ -401,11 +401,11 @@ ol.hub-cards > li::before {
     max-height: 210px;
   }
 
-  .hub-ohio .hub-hero .wrap {
+  .hub-westmere .hub-hero .wrap {
     padding-block: 1.25rem;
   }
 
-  .hub-ohio .hub-hero-media img {
+  .hub-westmere .hub-hero-media img {
     max-height: 195px;
     object-position: center 37%;
   }
